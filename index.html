@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Glovo Smart Tawra v16.3 — مدير الميزانية الذكي</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-2: #0f172a;
+      --border: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #00a082;
+      --yellow: #ffc244;
+      --rose: #fb7185;
+      --purple: #c084fc;
+      --sky: #38bdf8;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* نوتيفيكسيون تنبيه واضحة فوق الصفحة */
+    .top-notif-bar {
+      background: linear-gradient(90deg, rgba(255, 194, 68, 0.18), rgba(0, 160, 130, 0.16));
+      border-bottom: 1px solid rgba(255, 194, 68, 0.45);
+      padding: 8px 14px;
+      position: relative;
+      z-index: 35;
+    }
+
+    .top-notif-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .notif-pill {
+      background: var(--yellow);
+      color: #090d16;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--yellow);
+      color: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .reminder-dot {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--card);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #090d16;
+      border-color: transparent;
+    }
+
+    .btn-rose {
+      background: rgba(251, 113, 133, 0.15);
+      color: var(--rose);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 11px;
+      border-radius: 9px;
+    }
+
+    .btn-chip-active {
+      background: var(--green) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .card-title {
+      margin: 0 0 3px 0;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .card-sub {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .stats-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .split-4, .split-5 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .stats-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .split-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .split-5 {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    .box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 11px;
+    }
+
+    .label-muted {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      display: block;
+    }
+
+    .val-big {
+      font-size: 16px;
+      font-weight: 900;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 2px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .desktop-tabs {
+      display: none;
+    }
+
+    @media (min-width: 641px) {
+      .desktop-tabs {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        padding: 5px;
+      }
+      .mobile-tabs {
+        display: none;
+      }
+      body {
+        padding-bottom: 24px;
+      }
+    }
+
+    .mobile-tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 6px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .desktop-tabs .tab-btn {
+      flex-direction: row;
+      font-size: 12px;
+      padding: 9px;
+    }
+
+    .tab-btn.active {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .input:focus {
+      outline: 2px solid var(--green);
+      outline-offset: 1px;
+    }
+
+    .quick-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .alert-box {
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: var(--rose);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .warn-box {
+      background: rgba(255, 194, 68, 0.12);
+      border: 1px solid rgba(255, 194, 68, 0.4);
+      color: var(--yellow);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .boost-box {
+      background: rgba(0, 160, 130, 0.12);
+      border: 1px solid rgba(0, 160, 130, 0.4);
+      color: var(--green);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    #toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--card);
+      border: 1px solid var(--green);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 13px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نوتيفيكسيون تنبيه في أعلى الصفحة تماماً -->
+  <div id="topPageNotification" class="top-notif-bar hidden" role="status" aria-live="polite">
+    <div class="top-notif-inner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="notif-pill">🔔 نوتيفيكسيون</span>
+        <span id="topPageNotificationText">تفكّر سجّل نهارك ولا الشفت متاع اليوم.</span>
+      </div>
+      <div class="quick-row">
+        <button type="button" class="btn btn-green btn-sm" onclick="focusShiftEntry()">➕ سجّل توّا</button>
+        <button type="button" class="btn btn-sm" onclick="exportJSON()">📤 JSON</button>
+        <button type="button" class="btn btn-sm" onclick="snoozeTodayReminder()">إخفاء اليوم</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <span>🛵</span>
+          <span id="reminderBadge" class="reminder-dot hidden">!</span>
+        </div>
+        <div>
+          <h1>Glovo Smart Tawra v16.3</h1>
+          <p>متابعة الصافي، الكاش، الباتيندا والموتو</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-yellow btn-sm" onclick="quickLogSeventyShift()">⚡ قيد 70 د توّا</button>
+        <button type="button" class="btn btn-sm" onclick="closeDayAndCopy()">🔒 إغلاق النهار</button>
+        <button type="button" class="btn btn-sm" onclick="exportJSON()" title="تصدير نسخة احتياطية JSON">📤 JSON</button>
+        <select id="monthFilter" class="input" style="width:auto;padding:6px 9px;font-size:12px;">
+          <option value="ALL">كل الأشهر</option>
+        </select>
+        <button type="button" class="btn btn-sm" id="themeBtn" onclick="toggleTheme()">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="hidden"></div>
+
+  <main class="container">
+
+    <!-- تنبيهات تلقائية للزيت وتواريخ التأمين والفحص الفني -->
+    <div id="autoMaintenanceAlertBanner" class="warn-box hidden"></div>
+
+    <!-- ملخّص الهدف + الكاش + الباتيندا -->
+    <section id="heroCard" class="card list-stack" style="gap:10px;">
+      <div class="row-between">
+        <div>
+          <span class="label-muted">🎯 الهدف الشهري الصافي</span>
+          <strong id="heroNetAchieved" class="num" style="font-size:21px;font-weight:900;">0.000</strong>
+          <span class="label-muted" style="display:inline;">/ <strong id="heroNetTarget" class="num" style="color:var(--green);">1500.000 د.ت</strong></span>
+        </div>
+        <div class="quick-row">
+          <button type="button" class="btn btn-sm" onclick="quickHouseholdExpense()">🏠 قفة 10 د</button>
+          <button type="button" class="btn btn-yellow btn-sm" onclick="openGlovoSettleModal()">🤝 Glovo</button>
+        </div>
+      </div>
+
+      <div class="row-between" style="font-size:11px;color:var(--muted);font-weight:700;">
+        <span id="heroProgressLabel">قداش وصلت: 0%</span>
+        <span id="heroRemainingDaysLabel">معدّل باقي الأيام: 60.0 د/نهار • 25 يوم</span>
+      </div>
+      <div class="progress-wrap">
+        <div id="heroProgressBar" class="progress-fill"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <div class="stats-3" style="text-align:center;">
+            <div>
+              <span class="label-muted">كاش الجيب</span>
+              <strong id="cashInHandDisplay" class="val-big num" style="font-size:14px;">0.000 د</strong>
+            </div>
+            <div>
+              <span class="label-muted" style="color:var(--rose);">دين Glovo</span>
+              <strong id="glovoDebtDisplay" class="val-big num" style="color:var(--rose);font-size:14px;">0.000 د</strong>
+            </div>
+            <div>
+              <span class="label-muted" style="color:var(--green);">الصافي ليك</span>
+              <strong id="truePersonalCashDisplay" class="val-big num" style="color:var(--green);font-size:14px;">0.000 د</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="row-between" style="margin-bottom:4px;">
+            <span class="label-muted" style="color:var(--yellow);">🏛️ الباتيندا (400 د / أفريل)</span>
+            <div class="quick-row">
+              <button type="button" class="btn btn-sm" style="padding:2px 7px;" onclick="openPatenteModal()">تعديل</button>
+              <button type="button" class="btn btn-sm" style="padding:2px 7px;" onclick="renewPatenteAprilCycle()">دورة جديدة</button>
+            </div>
+          </div>
+          <div class="stats-3" style="text-align:center;">
+            <div>
+              <span class="label-muted">سقف الشفت</span>
+              <strong id="patenteDailyNeed" class="val-big num" style="color:var(--sky);font-size:14px;">4.000 د</strong>
+            </div>
+            <div>
+              <span class="label-muted">ملموم</span>
+              <strong id="patenteSavedCompact" class="val-big num" style="color:var(--yellow);font-size:14px;">0.000 د</strong>
+            </div>
+            <div>
+              <span class="label-muted">الباقي</span>
+              <strong id="patenteRemainingNeed" class="val-big num" style="color:var(--green);font-size:14px;">400.000 د</strong>
+            </div>
+          </div>
+          <div class="progress-wrap" style="height:6px;margin-top:6px;">
+            <div id="patenteProgressBar" class="progress-fill" style="background:var(--yellow);"></div>
+          </div>
+          <span id="patenteSavedLabel" class="label-muted" style="font-size:10px;margin-top:2px;">الملموم للباتيندا: 0.000 / 400.000 د (0%) • ~4 أشهر لأفريل</span>
+        </div>
+      </div>
+
+      <div id="cashWarningBanner" class="alert-box hidden"></div>
+    </section>
+
+    <!-- تنقّل حقيقي بين الأقسام -->
+    <nav class="desktop-tabs">
+      <button type="button" class="tab-btn active" id="dtab-entry" onclick="switchTab('entry')">➕ تسجيل نهار</button>
+      <button type="button" class="tab-btn" id="dtab-buckets" onclick="switchTab('buckets')">🏺 الصناديق والموتو</button>
+      <button type="button" class="tab-btn" id="dtab-analytics" onclick="switchTab('analytics')">📊 المردودية</button>
+      <button type="button" class="tab-btn" id="dtab-history" onclick="switchTab('history')">📅 السجل</button>
+      <button type="button" class="tab-btn" id="dtab-settings" onclick="switchTab('settings')">⚙️ الإعدادات</button>
+    </nav>
+
+    <!-- 1. قسم التسجيل -->
+    <section id="view-entry" class="list-stack" style="gap:12px;">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div>
+            <h2 id="formTitle" class="card-title">➕ قيد نهارك ولا الشفت بسرعة</h2>
+            <p id="entryDailyGoalHint" class="card-sub">هدف الصافي اليومي: 60.000 د • التفصيل يظهر فورا تحت</p>
+          </div>
+          <span id="ruleSummaryPill" class="box" style="font-size:11px;font-weight:800;padding:4px 9px;">نسب: 15% / 20% / 25%</span>
+        </div>
+
+        <div id="todayWinBanner" class="boost-box hidden" style="margin-bottom:10px;"></div>
+
+        <form id="shiftForm" class="list-stack" style="gap:12px;">
+          <input type="hidden" id="editingShiftId" value="" />
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="shiftDate">📅 النهار</label>
+              <input type="date" id="shiftDate" class="input num" required />
+            </div>
+
+            <div class="field">
+              <div class="row-between">
+                <label for="grossIncome">💰 المدخول الخام (د)</label>
+                <div class="quick-row">
+                  <button type="button" class="btn btn-sm" onclick="quickAddInput('grossIncome', 50)">+50</button>
+                  <button type="button" class="btn btn-sm btn-yellow" onclick="demoSeventyDay()">70 د</button>
+                  <button type="button" class="btn btn-sm" onclick="quickAddInput('grossIncome', 90)">+90</button>
+                </div>
+              </div>
+              <input type="number" step="0.001" min="0" id="grossIncome" class="input num" placeholder="مثال: 70.000" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <div class="row-between">
+                <label for="hoursWorked">⏱️ سوايع الخدمة</label>
+                <button type="button" class="btn btn-sm" onclick="quickAddInput('hoursWorked', 0.5); highlightHourChips();">+0.5h</button>
+              </div>
+              <div class="hours-grid num" id="hoursChipGrid">
+                <button type="button" class="btn btn-sm" data-hour="1" onclick="selectWorkHour(1)">1h</button>
+                <button type="button" class="btn btn-sm" data-hour="2" onclick="selectWorkHour(2)">2h</button>
+                <button type="button" class="btn btn-sm" data-hour="3" onclick="selectWorkHour(3)">3h</button>
+                <button type="button" class="btn btn-sm" data-hour="4" onclick="selectWorkHour(4)">4h</button>
+                <button type="button" class="btn btn-sm" data-hour="5" onclick="selectWorkHour(5)">5h</button>
+                <button type="button" class="btn btn-sm" data-hour="6" onclick="selectWorkHour(6)">6h</button>
+                <button type="button" class="btn btn-sm" data-hour="7" onclick="selectWorkHour(7)">7h</button>
+                <button type="button" class="btn btn-sm" data-hour="8" onclick="selectWorkHour(8)">8h</button>
+                <button type="button" class="btn btn-sm" data-hour="9" onclick="selectWorkHour(9)">9h</button>
+                <button type="button" class="btn btn-sm" data-hour="10" onclick="selectWorkHour(10)">10h</button>
+                <button type="button" class="btn btn-sm" data-hour="11" onclick="selectWorkHour(11)">11h</button>
+                <button type="button" class="btn btn-sm" data-hour="12" onclick="selectWorkHour(12)">12h</button>
+                <button type="button" class="btn btn-sm" data-hour="13" onclick="selectWorkHour(13)">13h</button>
+                <button type="button" class="btn btn-sm btn-rose" onclick="selectWorkHour('')">✕</button>
+              </div>
+              <input type="number" step="0.5" min="0" max="24" id="hoursWorked" class="input num" placeholder="أو اكتب السوايع" oninput="highlightHourChips()" />
+            </div>
+
+            <div class="field">
+              <label for="kmDriven">🛣️ المسافة اليوم (كم)</label>
+              <input type="number" step="1" min="0" id="kmDriven" class="input num" placeholder="مثال: 95 كم (اختياري)" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <div class="row-between">
+                <label for="fuelCost">⛽ البنزين (د)</label>
+                <div class="quick-row">
+                  <button type="button" class="btn btn-sm" onclick="quickSetInput('fuelCost', 10)">10 د</button>
+                  <button type="button" class="btn btn-sm" onclick="quickSetInput('fuelCost', 15)">15 د</button>
+                  <button type="button" class="btn btn-sm" onclick="quickSetInput('fuelCost', 20)">20 د</button>
+                </div>
+              </div>
+              <input type="number" step="0.001" min="0" id="fuelCost" class="input num" placeholder="0.000" required />
+            </div>
+
+            <div class="field">
+              <div class="row-between">
+                <label for="workExpense">☕ مصاريف خدمة</label>
+                <div class="quick-row">
+                  <button type="button" class="btn btn-sm btn-green" onclick="quickAddInput('workExpense', 0.5)">+0.500</button>
+                  <button type="button" class="btn btn-sm btn-green" onclick="quickAddInput('workExpense', 1)">+1 د</button>
+                  <button type="button" class="btn btn-sm btn-rose" onclick="clearWorkExpense()">✕</button>
+                </div>
+              </div>
+              <div class="quick-row">
+                <button type="button" class="btn btn-sm" id="exp-btn-3" onclick="toggleExpenseItem(3, 'قهوة 3د')">☕ 3 د</button>
+                <button type="button" class="btn btn-sm" id="exp-btn-5" onclick="toggleExpenseItem(5, 'كاسكروت 5د')">🥪 5 د</button>
+                <button type="button" class="btn btn-sm" id="exp-btn-6.5" onclick="toggleExpenseItem(6.5, 'دخان 6.5د')">🚬 6.5 د</button>
+                <button type="button" class="btn btn-sm" id="exp-btn-7" onclick="toggleExpenseItem(7, 'فطور 7د')">🍽️ 7 د</button>
+              </div>
+              <input type="number" step="0.001" min="0" id="workExpense" class="input num" placeholder="0.000 (اختياري)" oninput="syncSelectedExpensesFromInput()" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <div class="row-between">
+                <label for="shiftCashCollected">💵 كاش لمّيتو في جيبك اليوم</label>
+                <button type="button" class="btn btn-sm" onclick="fillCashSameAsGross()">نفس الخام</button>
+              </div>
+              <input type="number" step="0.001" min="0" id="shiftCashCollected" class="input num" placeholder="مثال: 65.000" />
+            </div>
+            <div class="field">
+              <div class="row-between">
+                <label for="shiftGlovoDebtDelta">🤝 مستحقات Glovo زادت اليوم بـ</label>
+                <button type="button" class="btn btn-sm" onclick="fillGlovoDebtRemainder()">الباقي من الخام</button>
+              </div>
+              <input type="number" step="0.001" min="0" id="shiftGlovoDebtDelta" class="input num" placeholder="مثال: 18.500" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="row-between">
+              <label for="shiftNote">📝 ملاحظة قصيرة وحالة النهار</label>
+              <div class="quick-row">
+                <button type="button" class="btn btn-sm" onclick="appendMoodTag('⚡ فورمة')">⚡ فورمة</button>
+                <button type="button" class="btn btn-sm" onclick="appendMoodTag('🔥 زحمة')">🔥 زحمة</button>
+                <button type="button" class="btn btn-sm" onclick="appendMoodTag('🌧️ مطر')">🌧️ مطر</button>
+                <button type="button" class="btn btn-sm" onclick="appendMoodTag('😅 تعب')">😅 تعب</button>
+              </div>
+            </div>
+            <input type="text" id="shiftNote" class="input" placeholder="مطر، ويكاند، بونيس..." />
+          </div>
+
+          <!-- الكارو اللوطاني -->
+          <div class="box list-stack" style="gap:9px;border-color:var(--green);">
+            <div class="row-between">
+              <div>
+                <span>✨ الصافي بعد الباتيندا: <strong id="prevNetTotal" class="num" style="color:var(--green);font-size:15px;">0.000 د</strong></span>
+                <span id="prevHourlyRate" class="num" style="color:var(--sky);margin-right:8px;">-- د/س</span>
+                <span id="prevPerKmRate" class="num" style="color:var(--yellow);margin-right:8px;">-- د/كم</span>
+              </div>
+              <span id="prevPaceVerdict" class="num" style="font-size:11px;font-weight:900;color:var(--muted);">حط مدخول باش نشوفو</span>
+            </div>
+
+            <div id="fuelAlertBanner" class="warn-box hidden">⚠️ رد بالك: مصروف البنزين اليوم فات 25% من المدخول الخام.</div>
+            <div id="capOverflowBanner" class="warn-box hidden"></div>
+
+            <div class="split-5" style="text-align:center;">
+              <div class="box">
+                <span class="label-muted" style="color:var(--yellow);">🏛️ الباتيندا</span>
+                <strong id="prevPatenteShare" class="val-big num" style="color:var(--yellow);font-size:14px;">0.000 د</strong>
+                <span class="label-muted">منقوصة</span>
+              </div>
+              <div class="box">
+                <span class="label-muted" style="color:var(--sky);">🏠 الدار</span>
+                <strong id="prevDailyShare" class="val-big num" style="color:var(--sky);font-size:14px;">0.000 د</strong>
+                <span id="prevDailyLabel" class="label-muted">40%</span>
+              </div>
+              <div class="box">
+                <span class="label-muted" style="color:var(--purple);">🧾 الفاتورة</span>
+                <strong id="prevBillsShare" class="val-big num" style="color:var(--purple);font-size:14px;">0.000 د</strong>
+                <span id="prevBillsLabel" class="label-muted">20%</span>
+              </div>
+              <div class="box">
+                <span class="label-muted" style="color:var(--yellow);">🔧 الموتور</span>
+                <strong id="prevMotorShare" class="val-big num" style="color:var(--yellow);font-size:14px;">0.000 د</strong>
+                <span id="prevMotorLabel" class="label-muted">15%</span>
+              </div>
+              <div class="box">
+                <span class="label-muted" style="color:var(--green);">💰 تحت راسك</span>
+                <strong id="prevSavingsShare" class="val-big num" style="color:var(--green);font-size:14px;">0.000 د</strong>
+                <span id="prevSavingsLabel" class="label-muted">25%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-between">
+            <button type="submit" class="btn btn-green" style="flex:1;padding:11px;font-size:13px;">
+              💾 <span id="saveShiftBtnText">سجّل النهار وخبّي الباتيندا بسقف</span>
+            </button>
+            <button type="button" id="cancelEditBtn" class="btn hidden" onclick="resetShiftForm()">إلغاء التعديل</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- روتين نهاية الشفت -->
+      <div class="card list-stack" style="gap:8px;">
+        <div class="row-between">
+          <div>
+            <h3 class="card-title">✅ روتين نهاية الشفت</h3>
+            <p id="wrapChecklistProgress" class="card-sub">0 / 4 خطوات مكتملة قبل التسكير</p>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="btn btn-sm" onclick="resetWrapChecklist()">🔄 تصفير</button>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="closeDayAndCopy()">🔒 إغلاق ونسخ</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <label class="box check-item">
+            <input type="checkbox" class="wrap-chk" onchange="updateWrapChecklistCount()" />
+            <span>فرّزت كاش الجيب على مستحقات Glovo</span>
+          </label>
+          <label class="box check-item">
+            <input type="checkbox" class="wrap-chk" onchange="updateWrapChecklistCount()" />
+            <span>قيّدت البنزين ومصاريف النهار الكل</span>
+          </label>
+          <label class="box check-item">
+            <input type="checkbox" class="wrap-chk" onchange="updateWrapChecklistCount()" />
+            <span>تفقّدت الكيلومتراج، الزيت، والبطارية</span>
+          </label>
+          <label class="box check-item">
+            <input type="checkbox" class="wrap-chk" onchange="updateWrapChecklistCount()" />
+            <span>نسخت ملخّص النهار أو خذيت نسخة احتياط</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. قسم الصناديق والموتو -->
+    <section id="view-buckets" class="list-stack hidden" style="gap:12px;">
+      <div class="grid-2">
+        <div class="card list-stack" style="gap:8px;">
+          <div class="row-between">
+            <div>
+              <h3 class="card-title">🔧 صندوق الموتور</h3>
+              <p class="card-sub">للزيت، البنوات، البلاكات والصيانة</p>
+            </div>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="openWithdrawModal('motor')">➖ سحب</button>
+          </div>
+          <div class="row-between">
+            <strong id="bucketMotorBalance" class="val-big num" style="color:var(--yellow);">0.000 د.ت</strong>
+            <div style="font-size:11px;color:var(--muted);">
+              دخل: <strong id="bucketMotorIn" class="num">0.000</strong> • خرج: <strong id="bucketMotorOut" class="num" style="color:var(--rose);">0.000</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card list-stack" style="gap:8px;">
+          <div class="row-between">
+            <div>
+              <h3 class="card-title">🧾 صندوق الفواتير والكراء</h3>
+              <p id="bucketBillsCapHint" class="card-sub">الكراء، الستيغ، الصوناد، والإنترنت</p>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="openWithdrawModal('bills')">➖ سحب</button>
+          </div>
+          <div class="row-between">
+            <strong id="bucketBillsBalance" class="val-big num" style="color:var(--purple);">0.000 د.ت</strong>
+            <div style="font-size:11px;color:var(--muted);">
+              دخل: <strong id="bucketBillsIn" class="num">0.000</strong> • خرج: <strong id="bucketBillsOut" class="num" style="color:var(--rose);">0.000</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card list-stack" style="gap:8px;">
+          <div class="row-between">
+            <div>
+              <h3 class="card-title">🏠 مستحقات الدار والزوجة</h3>
+              <p id="bucketDailyCapHint" class="card-sub">القفة اليومية ومصروف العائلة</p>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="openWithdrawModal('daily')">➖ سحب</button>
+          </div>
+          <div class="row-between">
+            <strong id="bucketDailyBalance" class="val-big num" style="color:var(--sky);">0.000 د.ت</strong>
+            <div style="font-size:11px;color:var(--muted);">
+              دخل: <strong id="bucketDailyIn" class="num">0.000</strong> • خرج: <strong id="bucketDailyOut" class="num" style="color:var(--rose);">0.000</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card list-stack" style="gap:8px;">
+          <div class="row-between">
+            <div>
+              <h3 class="card-title">💰 صندوق "تحت راسك"</h3>
+              <p class="card-sub">ادخار صافي + فائض السقوف</p>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="openWithdrawModal('savings')">➖ سحب</button>
+          </div>
+          <div class="row-between">
+            <strong id="bucketSavingsBalance" class="val-big num" style="color:var(--green);">0.000 د.ت</strong>
+            <div style="font-size:11px;color:var(--muted);">
+              دخل: <strong id="bucketSavingsIn" class="num">0.000</strong> • خرج: <strong id="bucketSavingsOut" class="num" style="color:var(--rose);">0.000</strong>
+            </div>
+          </div>
+          <div class="row-between" style="font-size:11px;font-weight:800;">
+            <span>🎯 هدف الادخار:</span>
+            <span id="savingsGoalRatioText" class="num" style="color:var(--green);">0 / 450 د (0%)</span>
+          </div>
+          <div class="progress-wrap"><div id="savingsGoalBar" class="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="card list-stack" style="gap:10px;">
+        <div class="row-between">
+          <h3 class="card-title">🛢️ صيانة الموتور حسب الكيلومتراج</h3>
+          <div class="quick-row">
+            <button type="button" class="btn btn-yellow btn-sm" onclick="logOilChangeWithCost()">🛢️ بدّلت زيت + قيد مصروف</button>
+            <button type="button" class="btn btn-sm" onclick="resetOilCounter()">🔄 صفّر الكيلومتراج</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="box">
+            <div class="row-between" style="font-size:12px;font-weight:800;">
+              <span>الزيت (كل 1500 كم)</span>
+              <span id="oilKmText" class="num" style="color:var(--yellow);">0 / 1500 كم</span>
+            </div>
+            <div class="progress-wrap"><div id="oilProgressBar" class="progress-fill" style="background:var(--yellow);"></div></div>
+            <span id="oilAlertStatus" class="label-muted">✅ الزيت مازال في الفورمة</span>
+          </div>
+          <div class="box">
+            <div class="row-between" style="font-size:12px;font-weight:800;">
+              <span>البلاكات (كل 4000 كم)</span>
+              <span id="padsKmText" class="num" style="color:var(--sky);">0 / 4000 كم</span>
+            </div>
+            <div class="progress-wrap"><div id="padsProgressBar" class="progress-fill" style="background:var(--sky);"></div></div>
+            <span id="padsAlertStatus" class="label-muted">✅ البلاكات باهيين</span>
+          </div>
+          <div class="box">
+            <div class="row-between" style="font-size:12px;font-weight:800;">
+              <span>الشان (كل 8000 كم)</span>
+              <span id="chainKmText" class="num" style="color:var(--purple);">0 / 8000 كم</span>
+            </div>
+            <div class="progress-wrap"><div id="chainProgressBar" class="progress-fill" style="background:var(--purple);"></div></div>
+            <span id="chainAlertStatus" class="label-muted">✅ الشان مضبوط</span>
+          </div>
+          <div class="box">
+            <div class="row-between" style="font-size:12px;font-weight:800;">
+              <span>العجالي (كل 12000 كم)</span>
+              <span id="tiresKmText" class="num" style="color:var(--green);">0 / 12000 كم</span>
+            </div>
+            <div class="progress-wrap"><div id="tiresProgressBar" class="progress-fill"></div></div>
+            <span id="tiresAlertStatus" class="label-muted">✅ العجالي في الفورمة</span>
+          </div>
+        </div>
+        <div id="papersAlertBanner" class="warn-box hidden"></div>
+      </div>
+
+      <div class="card list-stack" style="gap:8px;">
+        <div class="row-between">
+          <h3 class="card-title">🧮 حاسبة "قداش يخصّك نهار خدمة"</h3>
+          <span class="label-muted">حسب معدّلك الصافي</span>
+        </div>
+        <div class="grid-2">
+          <input type="number" step="5" min="1" id="calcTargetAmountInput" class="input num" placeholder="حط مبلغ (مثال: 200 د)" oninput="updateDaysNeededCalc()" />
+          <div id="calcDaysNeededResult" class="box" style="font-size:12px;font-weight:800;color:var(--green);">
+            حط مبلغ باش يطلعلك قداش من نهار يلزمك تخدم
+          </div>
+        </div>
+      </div>
+
+      <div class="card list-stack" style="gap:8px;">
+        <div class="row-between">
+          <h3 class="card-title">📋 سجل السحوبات من الصناديق</h3>
+          <span id="withdrawalsCountBadge" class="label-muted">0 عملية</span>
+        </div>
+        <div id="withdrawalsListContainer" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- 3. قسم المردودية -->
+    <section id="view-analytics" class="list-stack hidden" style="gap:12px;">
+      <div class="card list-stack" style="gap:8px;">
+        <div class="row-between">
+          <h3 class="card-title">🏁 تحدّي النهار</h3>
+          <strong id="dailyChallengeText" class="num" style="font-size:12px;color:var(--green);">0 / 60.000 د</strong>
+        </div>
+        <div class="progress-wrap"><div id="dailyChallengeBar" class="progress-fill"></div></div>
+        <span id="dailyChallengeHint" class="label-muted">قيد شفت اليوم باش تشوف قداش باقيلك لهدف النهار.</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="box row-between">
+          <span style="font-size:12px;font-weight:800;">🗓️ أحسن نهار في الجمعة:</span>
+          <strong id="anaBestWeekday" class="num" style="font-size:12px;color:var(--yellow);">مازال ما فماش معطيات</strong>
+        </div>
+        <div class="box row-between">
+          <span style="font-size:12px;font-weight:800;">🔁 مقارنة بالجمعة اللي فاتت:</span>
+          <strong id="anaLastWeekSameDay" class="num" style="font-size:12px;color:var(--sky);">مازال ما فماش معطيات</strong>
+        </div>
+      </div>
+
+      <div class="box row-between">
+        <span style="font-size:12px;font-weight:800;">📊 مقارنة آخر 7 أيام باللي قبلهم:</span>
+        <strong id="anaWeekComparison" class="num" style="font-size:12px;color:var(--green);">يلزمك أكثر من 7 أيام للمقارنة</strong>
+      </div>
+
+      <!-- روتين الذروة والركود -->
+      <div class="card list-stack" style="gap:8px;">
+        <div class="row-between">
+          <div>
+            <h3 class="card-title">⏱️ روتين الذروة والركود (Peak vs. Slow)</h3>
+            <p class="card-sub">نظّم خدمتك باش ما يضيعش البنزين في أوقات الركود</p>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="btn btn-sm btn-green" onclick="setShiftPhase('peak')">⚡ ذروة</button>
+            <button type="button" class="btn btn-sm btn-yellow" onclick="setShiftPhase('slow')">🛑 ركود</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="box">
+            <strong style="font-size:12px;color:var(--sky);">1. قبل الذروة</strong>
+            <span class="label-muted" style="margin-top:3px;">تفقّد البنزين، البطارية، والفيزيير وقرّب لبلاصة حيوية.</span>
+          </div>
+          <div class="box">
+            <strong style="font-size:12px;color:var(--green);">2. وقت الذروة</strong>
+            <span class="label-muted" style="margin-top:3px;">سرّع الاستلام والتسليم وتجنّب الدورات الزايدة.</span>
+          </div>
+          <div class="box">
+            <strong style="font-size:12px;color:var(--yellow);">3. وقت الركود</strong>
+            <span class="label-muted" style="margin-top:3px;">لا تحرق بنزين بلا فايدة؛ ارتاح 10–15 د أو تفقد الزيت والعجالي.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card list-stack" style="gap:10px;">
+        <div class="row-between">
+          <div>
+            <h3 class="card-title">💡 حاسبة "قداش يكفيني"</h3>
+            <p class="card-sub">احسب المونتون الشهري واليومي حسب التزاماتك</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-green" onclick="applyEstimatedMonthlyTarget()">⚡ طبّق عالهدف الشهري</button>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="estDailySpend">بنزين + مصاريف النهار (د)</label>
+            <input type="number" step="0.5" min="0" id="estDailySpend" class="input num" value="20" oninput="updateEnoughAmountCalc()" />
+          </div>
+          <div class="field">
+            <label for="estMonthlyBills">التزامات الشهر (كراء/فواتير/دار)</label>
+            <input type="number" step="10" min="0" id="estMonthlyBills" class="input num" value="1100" oninput="updateEnoughAmountCalc()" />
+          </div>
+          <div class="field">
+            <label for="estMonthlySave">مخبّي "تحت راسك" في الشهر</label>
+            <input type="number" step="10" min="0" id="estMonthlySave" class="input num" value="300" oninput="updateEnoughAmountCalc()" />
+          </div>
+        </div>
+        <div id="enoughAmountResultBox" class="box" style="font-size:12px;font-weight:800;color:var(--yellow);">
+          يلزمك صافي شهري ~1400 د (56.0 د/نهار على 25 أيام) وخام يومي ~76.0 د بالبنزين والمصاريف.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="label-muted">إجمالي الخام</span>
+          <strong id="anaTotalGross" class="val-big num">0.000 د</strong>
+          <span id="anaTotalDays" class="label-muted">0 أيام خدمة</span>
+        </div>
+        <div class="box">
+          <span class="label-muted">بنزين ومصاريف</span>
+          <strong id="anaTotalExpenses" class="val-big num" style="color:var(--rose);">0.000 د</strong>
+          <span id="anaFuelRatio" class="label-muted">0% من الخام</span>
+        </div>
+        <div class="box">
+          <span class="label-muted">إجمالي الساعات والمردود</span>
+          <strong id="anaTotalHours" class="val-big num" style="color:var(--sky);">0 ساعة</strong>
+          <span id="anaAvgHourly" class="label-muted">0.00 د/ساعة صافي</span>
+        </div>
+        <div class="box">
+          <span class="label-muted">أحسن نهار وقيمة الكلم</span>
+          <strong id="anaBestDayNet" class="val-big num" style="color:var(--yellow);">0.000 د</strong>
+          <span id="anaPerKmSummary" class="label-muted">0.00 د/كم صافي</span>
+        </div>
+      </div>
+
+      <div class="card list-stack" style="gap:6px;">
+        <h3 class="card-title">🍩 توزيع المداخيل الإجمالية</h3>
+        <div class="row-between box"><span>⛽ بنزين ومصاريف</span><strong id="legExpenses" class="num">0.000 د</strong></div>
+        <div class="row-between box"><span>🏛️ باتيندا أوتوماتيك</span><strong id="legPatente" class="num">0.000 د</strong></div>
+        <div class="row-between box"><span>🔧 صندوق الموتور</span><strong id="legMotor" class="num">0.000 د</strong></div>
+        <div class="row-between box"><span>🧾 فواتير وكراء</span><strong id="legBills" class="num">0.000 د</strong></div>
+        <div class="row-between box"><span>🏠 الدار والزوجة</span><strong id="legDaily" class="num">0.000 د</strong></div>
+        <div class="row-between box"><span>💰 تحت راسك</span><strong id="legSavings" class="num">0.000 د</strong></div>
+      </div>
+
+      <div class="card list-stack" style="gap:8px;">
+        <h3 class="card-title">📈 نسق الصافي اليومي (آخر 7 أيام)</h3>
+        <p id="weeklyPaceSummary" class="card-sub">معدّل آخر 0 أيام: 0.00 د / نهار</p>
+        <div id="last7List" class="list-stack"></div>
+      </div>
+
+      <div class="card row-between">
+        <div>
+          <h3 class="card-title">📲 مشاركة الملخّص (WhatsApp / نسخ)</h3>
+          <p class="card-sub">ملخّص النهار، الأسبوع، ولا الفترة</p>
+        </div>
+        <div class="quick-row">
+          <button type="button" class="btn btn-yellow btn-sm" onclick="closeDayAndCopy()">🔒 ملخّص النهار</button>
+          <button type="button" class="btn btn-sm" onclick="shareWeeklyReport()">📆 ملخّص الأسبوع</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="shareSummaryReport()">📤 ملخّص الفترة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. قسم السجل -->
+    <section id="view-history" class="card list-stack hidden" style="gap:10px;">
+      <div class="row-between">
+        <div>
+          <h2 class="card-title">📅 سجل أيام الخدمة</h2>
+          <p class="card-sub">عدّل أي نهار، افسخو، ولا هبّط CSV</p>
+        </div>
+        <button type="button" class="btn btn-green btn-sm" onclick="exportCSV()">📥 تصدير CSV</button>
+      </div>
+
+      <div class="grid-2">
+        <input type="text" id="historySearchInput" class="input" placeholder="🔍 لوج بملاحظة أو تاريخ..." oninput="renderHistory()" />
+        <input type="date" id="historyDateFilter" class="input num" onchange="renderHistory()" />
+      </div>
+
+      <div id="emptyHistoryBox" class="box" style="text-align:center;padding:20px;">
+        <div style="font-size:24px;">🛵</div>
+        <div style="font-weight:900;font-size:13px;margin-top:4px;">مازال ما قيدت حتى نهار في الفترة هاذي</div>
+      </div>
+
+      <div id="historyListContainer" class="list-stack"></div>
+    </section>
+
+    <!-- 5. قسم الإعدادات -->
+    <section id="view-settings" class="card list-stack hidden" style="gap:12px;">
+      <div class="row-between">
+        <div>
+          <h2 class="card-title">⚙️ إعدادات الهدف والصناديق</h2>
+          <p class="card-sub">اضبط الهدف، النسب أو المبالغ الثابتة، والتقاييف</p>
+        </div>
+        <div class="quick-row">
+          <button type="button" class="btn btn-sm" onclick="applySplitPreset(15, 20, 25)">15/20/25</button>
+          <button type="button" class="btn btn-sm btn-yellow" onclick="applySplitPreset(10, 20, 30)">10/20/30</button>
+        </div>
+      </div>
+
+      <form id="settingsForm" class="list-stack" style="gap:10px;">
+        <div class="grid-3">
+          <div class="field">
+            <label for="setMonthlyNetTarget">الهدف الشهري الصافي (د.ت)</label>
+            <input type="number" step="10" min="50" id="setMonthlyNetTarget" class="input num" />
+          </div>
+          <div class="field">
+            <label for="setActiveDaysPerMonth">أيام الخدمة في الشهر</label>
+            <input type="number" step="1" min="1" max="31" id="setActiveDaysPerMonth" class="input num" />
+          </div>
+          <div class="field">
+            <label for="setSavingsGoal">هدف "تحت راسك" (د.ت)</label>
+            <input type="number" step="10" min="10" id="setSavingsGoal" class="input num" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="setDailyCapMonthly">🏠 سقف الدار الشهري (د.ت)</label>
+            <input type="number" step="10" min="0" id="setDailyCapMonthly" class="input num" />
+          </div>
+          <div class="field">
+            <label for="setBillsCapMonthly">🧾 سقف الفواتير الشهري (د.ت)</label>
+            <input type="number" step="10" min="0" id="setBillsCapMonthly" class="input num" />
+          </div>
+          <div class="field">
+            <label for="setPatenteMaxShiftCap">🏛️ سقف الباتيندا في الشفت (د.ت)</label>
+            <input type="number" step="0.5" min="0" id="setPatenteMaxShiftCap" class="input num" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <label class="box row-between" style="cursor:pointer;">
+            <span style="font-size:12px;font-weight:800;">نسبة مئوية (%)</span>
+            <input type="radio" name="splitMode" value="percentage" checked />
+          </label>
+          <label class="box row-between" style="cursor:pointer;">
+            <span style="font-size:12px;font-weight:800;">مبالغ ثابتة (د.ت/نهار)</span>
+            <input type="radio" name="splitMode" value="fixed" />
+          </label>
+        </div>
+
+        <div id="pctInputsWrapper" class="box list-stack" style="gap:8px;">
+          <div class="row-between">
+            <span style="font-size:12px;font-weight:800;">توزيع النسب:</span>
+            <span id="pctTotalIndicator" class="num" style="font-size:12px;font-weight:900;color:var(--green);">المجموع: 100%</span>
+          </div>
+          <div class="grid-4">
+            <div class="field">
+              <label for="setMotorPct">🔧 الموتور (%)</label>
+              <input type="number" min="0" max="100" id="setMotorPct" class="input num" />
+            </div>
+            <div class="field">
+              <label for="setBillsPct">🧾 الفواتير (%)</label>
+              <input type="number" min="0" max="100" id="setBillsPct" class="input num" />
+            </div>
+            <div class="field">
+              <label for="setSavingsPct">💰 تحت راسك (%)</label>
+              <input type="number" min="0" max="100" id="setSavingsPct" class="input num" />
+            </div>
+            <div class="field">
+              <label for="setDailyPctReadonly">🏠 الدار (%)</label>
+              <input type="number" readonly id="setDailyPctReadonly" class="input num" />
+            </div>
+          </div>
+        </div>
+
+        <div id="fixedInputsWrapper" class="box list-stack hidden" style="gap:8px;">
+          <div class="grid-3">
+            <div class="field">
+              <label for="setMotorFixed">🔧 الموتور (د.ت/نهار)</label>
+              <input type="number" step="0.5" min="0" id="setMotorFixed" class="input num" />
+            </div>
+            <div class="field">
+              <label for="setBillsFixed">🧾 الفواتير (د.ت/نهار)</label>
+              <input type="number" step="0.5" min="0" id="setBillsFixed" class="input num" />
+            </div>
+            <div class="field">
+              <label for="setSavingsFixed">💰 تحت راسك (د.ت/نهار)</label>
+              <input type="number" step="0.5" min="0" id="setSavingsFixed" class="input num" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="setOilInterval">🛢️ تبديل الزيت كل (كم)</label>
+            <input type="number" step="100" min="300" id="setOilInterval" class="input num" />
+          </div>
+          <div class="field">
+            <label for="setAssuranceExpiry">📄 انتهاء التأمين</label>
+            <input type="date" id="setAssuranceExpiry" class="input num" />
+          </div>
+          <div class="field">
+            <label for="setVisiteExpiry">🔍 انتهاء الفحص الفني</label>
+            <input type="date" id="setVisiteExpiry" class="input num" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-green" style="padding:11px;font-size:13px;">✅ احفظ الإعدادات</button>
+      </form>
+
+      <div class="box list-stack" style="gap:8px;">
+        <span style="font-size:12px;font-weight:800;">🛡️ النسخ الاحتياطي وإدارة البيانات</span>
+        <div class="quick-row">
+          <button type="button" class="btn btn-sm" onclick="exportJSON()">📤 تصدير JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            📥 استرجاع JSON
+            <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          </label>
+          <button type="button" class="btn btn-rose btn-sm" onclick="document.getElementById('resetConfirmPanel').classList.remove('hidden')">🗑️ مسح الكل</button>
+        </div>
+
+        <div id="resetConfirmPanel" class="alert-box hidden">
+          <div style="margin-bottom:6px;">⚠️ متأكد تحب تفسخ كل البيانات نهائياً؟</div>
+          <div class="quick-row">
+            <button type="button" class="btn btn-rose btn-sm" onclick="confirmFullReset()">إيه، امسح الكل</button>
+            <button type="button" class="btn btn-sm" onclick="document.getElementById('resetConfirmPanel').classList.add('hidden')">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="mobile-tabs">
+    <button type="button" class="tab-btn active" id="mtab-entry" onclick="switchTab('entry')"><span>➕</span><span>تسجيل</span></button>
+    <button type="button" class="tab-btn" id="mtab-buckets" onclick="switchTab('buckets')"><span>🏺</span><span>الصناديق</span></button>
+    <button type="button" class="tab-btn" id="mtab-analytics" onclick="switchTab('analytics')"><span>📊</span><span>المردودية</span></button>
+    <button type="button" class="tab-btn" id="mtab-history" onclick="switchTab('history')"><span>📅</span><span>السجل</span></button>
+    <button type="button" class="tab-btn" id="mtab-settings" onclick="switchTab('settings')"><span>⚙️</span><span>الإعدادات</span></button>
+  </nav>
+
+  <!-- Modals -->
+  <div id="patenteModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <h3 class="card-title">🏛️ تعديل رصيد وسقف الباتيندا (400 د)</h3>
+        <button type="button" class="btn btn-sm" onclick="closePatenteModal()">✕</button>
+      </div>
+      <form id="patenteForm" class="list-stack" style="gap:9px;">
+        <div class="field">
+          <label for="patenteMode">نوع العملية:</label>
+          <select id="patenteMode" class="input">
+            <option value="set">✏️ اضبط المبلغ الملموم حالياً للدورة</option>
+            <option value="add">➕ زيد قسط إضافي للباتيندا (ينقص من الكاش)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="patenteAmountInput">المبلغ (د.ت)</label>
+          <input type="number" step="0.001" min="0" id="patenteAmountInput" class="input num" required />
+        </div>
+        <div class="field">
+          <label for="patenteShiftCapModal">سقف الخصم في كل شفت (د.ت — 0 = بلا سقف)</label>
+          <input type="number" step="0.5" min="0" id="patenteShiftCapModal" class="input num" />
+        </div>
+        <div class="quick-row">
+          <button type="submit" class="btn btn-green" style="flex:1;">✅ احفظ</button>
+          <button type="button" class="btn" onclick="closePatenteModal()">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="withdrawModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <h3 class="card-title">➖ سحب مصروف من الصندوق</h3>
+        <button type="button" class="btn btn-sm" onclick="closeWithdrawModal()">✕</button>
+      </div>
+      <form id="withdrawForm" class="list-stack" style="gap:9px;">
+        <input type="hidden" id="withdrawBucketKey" value="" />
+        <div class="field">
+          <label for="withdrawReason">السبب / شنوة خلّصت؟</label>
+          <input type="text" id="withdrawReason" class="input" placeholder="تبديل زيت، قفة، فاتورة..." required />
+        </div>
+        <div class="field">
+          <label for="withdrawAmount">المبلغ المسحوب (د.ت)</label>
+          <input type="number" step="0.001" min="0.1" id="withdrawAmount" class="input num" required />
+        </div>
+        <div class="quick-row">
+          <button type="submit" class="btn btn-green" style="flex:1;">✅ تأكيد السحب</button>
+          <button type="button" class="btn" onclick="closeWithdrawModal()">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="glovoSettleModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <h3 class="card-title">🤝 تسوية الكاش ومستحقات Glovo</h3>
+        <button type="button" class="btn btn-sm" onclick="closeGlovoSettleModal()">✕</button>
+      </div>
+      <form id="glovoSettleForm" class="list-stack" style="gap:9px;">
+        <div class="field">
+          <label for="settleActionType">نوع العملية:</label>
+          <select id="settleActionType" class="input">
+            <option value="pay_glovo">💸 خلّصت Glovo من الكاش اللي في جيبي</option>
+            <option value="sync_manual">🔄 ضبط يدوي للكاش ودين Glovo الحالي</option>
+          </select>
+        </div>
+        <div id="payGlovoBox" class="field">
+          <label for="settlePayAmount">قداش خلّصت لـ Glovo (د.ت)؟</label>
+          <input type="number" step="0.001" min="0" id="settlePayAmount" class="input num" />
+        </div>
+        <div id="syncManualBox" class="grid-2 hidden">
+          <div class="field">
+            <label for="manualCashInput">الكاش الفعلي في جيبك</label>
+            <input type="number" step="0.001" min="0" id="manualCashInput" class="input num" />
+          </div>
+          <div class="field">
+            <label for="manualDebtInput">دين Glovo في التطبيق</label>
+            <input type="number" step="0.001" min="0" id="manualDebtInput" class="input num" />
+          </div>
+        </div>
+        <div class="quick-row">
+          <button type="submit" class="btn btn-yellow" style="flex:1;">✅ احفظ التسوية</button>
+          <button type="button" class="btn" onclick="closeGlovoSettleModal()">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'glovo_smart_tawra_clean_v16_3';
+    let memoryFallbackStore = '';
+
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      settings: {
+        monthlyNetTarget: 1500,
+        activeDaysPerMonth: 25,
+        savingsGoal: 450,
+        dailyCapMonthly: 0,
+        billsCapMonthly: 0,
+        patenteMaxShiftCap: 4,
+        splitMode: 'percentage',
+        motorPct: 15,
+        billsPct: 20,
+        savingsPct: 25,
+        motorFixed: 7,
+        billsFixed: 12,
+        savingsFixed: 15,
+        oilIntervalKm: 1500,
+        assuranceExpiry: '',
+        visiteExpiry: ''
+      },
+      wallet: { cashInHand: 0, glovoDebt: 0 },
+      patente: { annualAmount: 400, saved: 0, cycleStartApril: '2026-04-01' },
+      odometer: { kmSinceOilChange: 0 },
+      reminders: { snoozedDate: '', lastBackupDate: '' },
+      shifts: [],
+      withdrawals: []
+    };
+
+    function readStorageRaw() {
+      try {
+        return window.localStorage.getItem(STORAGE_KEY)
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v16_2')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v16_1')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v16_0')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v15_9')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v15_8')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v15_7')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v15_6')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v15_5')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v15_4')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v15_3')
+          || window.localStorage.getItem('glovo_smart_tawra_clean_v15_2')
+          || memoryFallbackStore;
+      } catch (e) {
+        return memoryFallbackStore;
+      }
+    }
+
+    function writeStorageRaw(val) {
+      memoryFallbackStore = val;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, val);
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = readStorageRaw();
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const p = JSON.parse(raw);
+        return {
+          theme: p.theme === 'light' ? 'light' : 'dark',
+          settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) },
+          wallet: { ...DEFAULT_STATE.wallet, ...(p.wallet || {}) },
+          patente: { ...DEFAULT_STATE.patente, ...(p.patente || {}) },
+          odometer: { ...DEFAULT_STATE.odometer, ...(p.odometer || {}) },
+          reminders: { ...DEFAULT_STATE.reminders, ...(p.reminders || {}) },
+          shifts: Array.isArray(p.shifts) ? p.shifts : [],
+          withdrawals: Array.isArray(p.withdrawals) ? p.withdrawals : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+    let activeTab = 'entry';
+    let selectedMonth = 'ALL';
+    let toastTimer = null;
+    let selectedExpenseMap = {};
+    let lastEstimatedMonthlyNet = 1400;
+
+    function focusShiftEntry() {
+      switchTab('entry');
+      const el = document.getElementById('grossIncome');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus();
+      }
+    }
+
+    function snoozeTodayReminder() {
+      state.reminders.snoozedDate = getTodayISO();
+      saveState();
+      renderDailyReminder();
+      showToast('تم إخفاء نوتيفيكسيون اليوم');
+    }
+
+    function renderDailyReminder() {
+      const today = getTodayISO();
+      const topBar = document.getElementById('topPageNotification');
+      const topText = document.getElementById('topPageNotificationText');
+      const badge = document.getElementById('reminderBadge');
+      if (!topBar || !topText || !badge) return;
+
+      const hasTodayShift = state.shifts.some(s => s.date === today);
+      const isSnoozed = state.reminders && state.reminders.snoozedDate === today;
+      const needsBackup = state.shifts.length > 0 && (!state.reminders || !state.reminders.lastBackupDate);
+
+      const msgs = [];
+      if (!hasTodayShift && !isSnoozed) {
+        msgs.push('مازلت ما سجّلت نهارك ولا الشفت متاع اليوم — قيدو توّا ولا اختار تاريخ فات.');
+      }
+      if (needsBackup) {
+        msgs.push('خذ نسخة احتياطية JSON باش تقعد بياناتك محفوظة.');
+      }
+
+      badge.classList.toggle('hidden', msgs.length === 0);
+      if (msgs.length) {
+        badge.textContent = String(msgs.length);
+        topText.textContent = msgs.join(' • ');
+        topBar.classList.remove('hidden');
+      } else {
+        topBar.classList.add('hidden');
+      }
+    }
+
+    function appendMoodTag(tag) {
+      const input = document.getElementById('shiftNote');
+      const cur = input.value.trim();
+      if (!cur.includes(tag)) {
+        input.value = cur ? `${cur} • ${tag}` : tag;
+      }
+      showToast(`تزاد ${tag} للملاحظة`);
+    }
+
+    function saveState() {
+      writeStorageRaw(JSON.stringify(state));
+    }
+
+    function formatTND(val) {
+      return (Number(val) || 0).toFixed(3) + ' د';
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    function getNextAprilDeadlineISO(fromDateISO) {
+      const d = new Date((fromDateISO || getTodayISO()) + 'T12:00:00');
+      const yr = d.getFullYear();
+      const mo = d.getMonth();
+      const targetYear = mo >= 3 ? yr + 1 : yr;
+      return `${targetYear}-04-01`;
+    }
+
+    function getPatenteMetrics(savedOverride) {
+      const annual = Math.max(1, Number(state.patente?.annualAmount) || 400);
+      const saved = Math.max(0, Number(savedOverride !== undefined ? savedOverride : state.patente?.saved) || 0);
+      const remaining = Math.max(0, annual - saved);
+      const workDaysPerMonth = Math.max(1, Number(state.settings.activeDaysPerMonth) || 25);
+
+      const now = new Date(getTodayISO() + 'T12:00:00');
+      const aprilDate = new Date(getNextAprilDeadlineISO(getTodayISO()) + 'T12:00:00');
+      const diffDays = Math.max(1, Math.ceil((aprilDate - now) / 86400000));
+      const monthsLeft = Math.max(0.5, diffDays / 30);
+
+      const monthlyNeed = remaining > 0 ? remaining / monthsLeft : 0;
+      let shiftNeed = remaining > 0 ? Math.min(remaining, monthlyNeed / workDaysPerMonth) : 0;
+      const shiftCap = Math.max(0, Number(state.settings.patenteMaxShiftCap) || 0);
+      if (shiftCap > 0) shiftNeed = Math.min(shiftNeed, shiftCap);
+      const pct = Math.min(100, Math.round((Math.min(annual, saved) / annual) * 100));
+
+      return { annual, saved, remaining, diffDays, monthsLeft, monthlyNeed, shiftNeed, shiftCap, pct };
+    }
+
+    function renderPatenteCard() {
+      const m = getPatenteMetrics();
+      document.getElementById('patenteDailyNeed').textContent = formatTND(m.shiftNeed);
+      document.getElementById('patenteSavedCompact').textContent = formatTND(m.saved);
+      document.getElementById('patenteRemainingNeed').textContent = formatTND(m.remaining);
+      document.getElementById('patenteSavedLabel').textContent =
+        `الملموم للباتيندا: ${m.saved.toFixed(3)} / ${m.annual.toFixed(3)} د (${m.pct}%) • ~${m.monthsLeft.toFixed(1)} أشهر لأفريل`;
+      document.getElementById('patenteProgressBar').style.width = `${m.pct}%`;
+    }
+
+    function openPatenteModal() {
+      document.getElementById('patenteMode').value = 'set';
+      document.getElementById('patenteAmountInput').value = (Number(state.patente.saved) || 0).toFixed(3);
+      document.getElementById('patenteShiftCapModal').value = Number(state.settings.patenteMaxShiftCap) || 0;
+      document.getElementById('patenteModal').classList.remove('hidden');
+    }
+
+    function closePatenteModal() {
+      document.getElementById('patenteModal').classList.add('hidden');
+    }
+
+    document.getElementById('patenteForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const mode = document.getElementById('patenteMode').value;
+      const amt = Math.max(0, parseFloat(document.getElementById('patenteAmountInput').value) || 0);
+      const capVal = Math.max(0, parseFloat(document.getElementById('patenteShiftCapModal').value) || 0);
+      state.settings.patenteMaxShiftCap = +capVal.toFixed(3);
+      if (mode === 'add') {
+        state.patente.saved = +((Number(state.patente.saved) || 0) + amt).toFixed(3);
+        state.wallet.cashInHand = +Math.max(0, (Number(state.wallet.cashInHand) || 0) - amt).toFixed(3);
+        showToast(`تزاد ${formatTND(amt)} للباتيندا`);
+      } else {
+        state.patente.saved = +amt.toFixed(3);
+        showToast('تعدّل الملموم والسقف للباتيندا');
+      }
+      saveState();
+      closePatenteModal();
+      refreshAll();
+    });
+
+    function renewPatenteAprilCycle() {
+      const yr = new Date(getTodayISO() + 'T12:00:00').getFullYear();
+      state.patente = { annualAmount: 400, saved: 0, cycleStartApril: `${yr}-04-01` };
+      saveState();
+      refreshAll();
+      showToast('بدأت دورة باتيندا جديدة');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('light', state.theme === 'light');
+      document.getElementById('themeBtn').textContent = state.theme === 'light' ? '🌙' : '☀️';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function quickSetInput(id, val) {
+      document.getElementById(id).value = val;
+      updateLivePreview();
+    }
+
+    function fillCashSameAsGross() {
+      const g = parseFloat(document.getElementById('grossIncome').value) || 0;
+      if (g <= 0) { showToast('حط المدخول الخام أولاً'); return; }
+      document.getElementById('shiftCashCollected').value = g.toFixed(3).replace(/\.?0+$/, '');
+      document.getElementById('shiftGlovoDebtDelta').value = '0';
+      showToast('تعبّا الكاش نفس المدخول الخام');
+    }
+
+    function fillGlovoDebtRemainder() {
+      const g = parseFloat(document.getElementById('grossIncome').value) || 0;
+      const c = parseFloat(document.getElementById('shiftCashCollected').value) || 0;
+      if (g <= 0) { showToast('حط المدخول الخام أولاً'); return; }
+      const rem = Math.max(0, +(g - c).toFixed(3));
+      document.getElementById('shiftGlovoDebtDelta').value = rem > 0 ? rem.toFixed(3).replace(/\.?0+$/, '') : '0';
+      showToast(`تعبّا الباقي لـ Glovo: ${rem.toFixed(3)} د`);
+    }
+
+    function updateWrapChecklistCount() {
+      const checks = Array.from(document.querySelectorAll('.wrap-chk'));
+      const done = checks.filter(c => c.checked).length;
+      const el = document.getElementById('wrapChecklistProgress');
+      if (el) {
+        el.textContent = done === checks.length
+          ? `${done} / ${checks.length} خطوات مكتملة — النهار جاهز للتسكير`
+          : `${done} / ${checks.length} خطوات مكتملة قبل التسكير`;
+      }
+    }
+
+    function resetWrapChecklist() {
+      document.querySelectorAll('.wrap-chk').forEach(c => { c.checked = false; });
+      updateWrapChecklistCount();
+      showToast('تصفّرت قائمة نهاية الشفت');
+    }
+
+    function setShiftPhase(phase) {
+      const noteEl = document.getElementById('shiftNote');
+      const tag = phase === 'peak' ? 'فترة ذروة' : 'فترة ركود وراحة';
+      const cur = noteEl.value.trim();
+      if (!cur.includes(tag)) {
+        noteEl.value = cur ? `${cur} • ${tag}` : tag;
+      }
+      switchTab('entry');
+      showToast(phase === 'peak' ? 'تقيّدت فترة ذروة' : 'تقيّدت فترة ركود وراحة');
+    }
+
+    function demoSeventyDay() {
+      switchTab('entry');
+      document.getElementById('grossIncome').value = 70;
+      if (!document.getElementById('fuelCost').value) document.getElementById('fuelCost').value = 0;
+      updateLivePreview();
+      showToast('حطينا 70 د — شوف التفصيل في الكارو اللوطاني');
+    }
+
+    function quickLogSeventyShift() {
+      const date = document.getElementById('shiftDate').value || getTodayISO();
+      const fuel = Math.max(0, parseFloat(document.getElementById('fuelCost').value) || 0);
+      const extra = Math.max(0, parseFloat(document.getElementById('workExpense').value) || 0);
+      const split = computeShiftSplit(70, fuel, extra, { date });
+      const annual = Math.max(1, Number(state.patente.annualAmount) || 400);
+      state.patente.saved = +Math.min(annual, (Number(state.patente.saved) || 0) + split.patenteShare).toFixed(3);
+      state.wallet.cashInHand = +Math.max(0, state.wallet.cashInHand - split.patenteShare).toFixed(3);
+      state.shifts.push({
+        id: 'sh_' + Date.now(),
+        date,
+        gross: 70,
+        fuel,
+        extra,
+        ...split,
+        hours: 0,
+        km: 0,
+        cashCollected: 0,
+        glovoDebtDelta: 0,
+        note: 'تورة 70 د • ⚡ فورمة'
+      });
+      saveState();
+      refreshAll();
+      showToast(`تقيّدت 70 د • الصافي ${formatTND(split.net)}`);
+    }
+
+    function quickAddInput(id, addVal) {
+      const el = document.getElementById(id);
+      const cur = parseFloat(el.value) || 0;
+      const next = +(cur + addVal).toFixed(3);
+      el.value = next > 0 ? next.toFixed(3).replace(/\.?0+$/, '') : '';
+      updateLivePreview();
+    }
+
+    function highlightHourChips() {
+      const curVal = String(document.getElementById('hoursWorked').value || '').trim();
+      document.querySelectorAll('#hoursChipGrid [data-hour]').forEach(btn => {
+        btn.classList.toggle('btn-chip-active', curVal !== '' && btn.getAttribute('data-hour') === curVal);
+      });
+    }
+
+    function selectWorkHour(val) {
+      document.getElementById('hoursWorked').value = val;
+      highlightHourChips();
+      updateLivePreview();
+    }
+
+    function renderExpenseButtons() {
+      [3, 5, 6.5, 7].forEach(val => {
+        const btn = document.getElementById(`exp-btn-${val}`);
+        if (!btn) return;
+        const active = Boolean(selectedExpenseMap[val]);
+        btn.style.background = active ? 'var(--yellow)' : 'var(--card-2)';
+        btn.style.color = active ? '#090d16' : 'var(--text)';
+        btn.style.borderColor = active ? 'transparent' : 'var(--border)';
+      });
+    }
+
+    function toggleExpenseItem(val, label) {
+      const inputEl = document.getElementById('workExpense');
+      let cur = parseFloat(inputEl.value) || 0;
+      if (selectedExpenseMap[val]) {
+        delete selectedExpenseMap[val];
+        cur = Math.max(0, cur - val);
+      } else {
+        selectedExpenseMap[val] = label;
+        cur = cur + val;
+      }
+      inputEl.value = cur > 0 ? cur.toFixed(3).replace(/\.?0+$/, '') : '';
+      const labels = Object.values(selectedExpenseMap);
+      if (labels.length) document.getElementById('shiftNote').value = labels.join(' + ');
+      renderExpenseButtons();
+      updateLivePreview();
+    }
+
+    function clearWorkExpense() {
+      selectedExpenseMap = {};
+      document.getElementById('workExpense').value = '';
+      renderExpenseButtons();
+      updateLivePreview();
+    }
+
+    function syncSelectedExpensesFromInput() {
+      selectedExpenseMap = {};
+      renderExpenseButtons();
+      updateLivePreview();
+    }
+
+    function quickHouseholdExpense() {
+      const amt = 10;
+      state.withdrawals.push({ id: 'wd_' + Date.now(), date: getTodayISO(), bucket: 'daily', reason: 'قفة دار سريعة', amount: amt });
+      state.wallet.cashInHand = +Math.max(0, (Number(state.wallet.cashInHand) || 0) - amt).toFixed(3);
+      saveState();
+      refreshAll();
+      showToast('تقيّدت 10 د قفة دار من الكاش');
+    }
+
+    function logOilChangeWithCost() {
+      state.withdrawals.push({ id: 'wd_' + Date.now(), date: getTodayISO(), bucket: 'motor', reason: 'تبديل زيت موتور', amount: 25 });
+      state.odometer.kmSinceOilChange = 0;
+      saveState();
+      refreshAll();
+      showToast('تصفّر الزيت وتقيّدت 25 د في صندوق الموتور');
+    }
+
+    function applySplitPreset(motorPct, billsPct, savingsPct) {
+      state.settings.splitMode = 'percentage';
+      state.settings.motorPct = motorPct;
+      state.settings.billsPct = billsPct;
+      state.settings.savingsPct = savingsPct;
+      saveState();
+      populateSettings();
+      refreshAll();
+      showToast(`تبدّلت النسب لـ ${motorPct}% / ${billsPct}% / ${savingsPct}%`);
+    }
+
+    function updateEnoughAmountCalc() {
+      const dailySpend = Math.max(0, parseFloat(document.getElementById('estDailySpend')?.value) || 0);
+      const bills = Math.max(0, parseFloat(document.getElementById('estMonthlyBills')?.value) || 0);
+      const saveAmt = Math.max(0, parseFloat(document.getElementById('estMonthlySave')?.value) || 0);
+      const days = Math.max(1, Number(state.settings.activeDaysPerMonth) || 25);
+
+      const monthlyNetNeeded = Math.round(bills + saveAmt);
+      lastEstimatedMonthlyNet = Math.max(50, monthlyNetNeeded);
+      const dailyNetNeeded = monthlyNetNeeded / days;
+      const dailyGrossNeeded = dailyNetNeeded + dailySpend;
+
+      const box = document.getElementById('enoughAmountResultBox');
+      if (box) {
+        box.textContent = `يلزمك صافي شهري ~${monthlyNetNeeded} د (${dailyNetNeeded.toFixed(1)} د/نهار على ${days} أيام) وخام يومي ~${dailyGrossNeeded.toFixed(1)} د.`;
+      }
+    }
+
+    function applyEstimatedMonthlyTarget() {
+      updateEnoughAmountCalc();
+      state.settings.monthlyNetTarget = lastEstimatedMonthlyNet;
+      saveState();
+      refreshAll();
+      showToast(`تعدّل الهدف الشهري لـ ${lastEstimatedMonthlyNet} د`);
+    }
+
+    function getMonthNetAllocated(shiftDateISO, fieldKey, excludeId) {
+      const ym = (shiftDateISO || getTodayISO()).slice(0, 7);
+      return state.shifts
+        .filter(s => s.id !== excludeId && s.date && s.date.startsWith(ym))
+        .reduce((sum, s) => sum + (Number(s[fieldKey]) || 0), 0);
+    }
+
+    function computeShiftSplit(gross, fuel, extra, opts = {}) {
+      const g = Math.max(0, Number(gross) || 0);
+      const f = Math.max(0, Number(fuel) || 0);
+      const ex = Math.max(0, Number(extra) || 0);
+      const rawNet = +Math.max(0, g - f - ex).toFixed(3);
+
+      const autoPatente = opts.patenteOverride !== undefined
+        ? +Math.max(0, Number(opts.patenteOverride) || 0).toFixed(3)
+        : +Math.min(rawNet, getPatenteMetrics().shiftNeed).toFixed(3);
+
+      const net = +Math.max(0, rawNet - autoPatente).toFixed(3);
+      const s = state.settings;
+
+      let motorShare = 0, billsShare = 0, savingsShare = 0, dailyShare = 0;
+
+      if (s.splitMode === 'percentage') {
+        motorShare = +(net * ((Number(s.motorPct) || 0) / 100)).toFixed(3);
+        billsShare = +(net * ((Number(s.billsPct) || 0) / 100)).toFixed(3);
+        savingsShare = +(net * ((Number(s.savingsPct) || 0) / 100)).toFixed(3);
+        dailyShare = +Math.max(0, net - motorShare - billsShare - savingsShare).toFixed(3);
+      } else {
+        const mFix = Number(s.motorFixed) || 0;
+        const bFix = Number(s.billsFixed) || 0;
+        const sFix = Number(s.savingsFixed) || 0;
+        const tot = mFix + bFix + sFix;
+        if (net >= tot) {
+          motorShare = +mFix.toFixed(3);
+          billsShare = +bFix.toFixed(3);
+          savingsShare = +sFix.toFixed(3);
+          dailyShare = +(net - tot).toFixed(3);
+        } else if (tot > 0 && net > 0) {
+          motorShare = +(net * (mFix / tot)).toFixed(3);
+          billsShare = +(net * (bFix / tot)).toFixed(3);
+          savingsShare = +Math.max(0, net - motorShare - billsShare).toFixed(3);
+        }
+      }
+
+      const shiftDate = opts.date || getTodayISO();
+      const excludeId = opts.excludeId || '';
+      const dailyCap = Math.max(0, Number(s.dailyCapMonthly) || 0);
+      const billsCap = Math.max(0, Number(s.billsCapMonthly) || 0);
+
+      let dailyCappedDiff = 0;
+      if (dailyCap > 0) {
+        const usedDaily = getMonthNetAllocated(shiftDate, 'dailyShare', excludeId);
+        const remDailyCap = Math.max(0, +(dailyCap - usedDaily).toFixed(3));
+        if (dailyShare > remDailyCap) {
+          dailyCappedDiff = +(dailyShare - remDailyCap).toFixed(3);
+          dailyShare = remDailyCap;
+          savingsShare = +(savingsShare + dailyCappedDiff).toFixed(3);
+        }
+      }
+
+      let billsCappedDiff = 0;
+      if (billsCap > 0) {
+        const usedBills = getMonthNetAllocated(shiftDate, 'billsShare', excludeId);
+        const remBillsCap = Math.max(0, +(billsCap - usedBills).toFixed(3));
+        if (billsShare > remBillsCap) {
+          billsCappedDiff = +(billsShare - remBillsCap).toFixed(3);
+          billsShare = remBillsCap;
+          savingsShare = +(savingsShare + billsCappedDiff).toFixed(3);
+        }
+      }
+
+      return {
+        rawNet,
+        patenteShare: autoPatente,
+        net,
+        motorShare,
+        billsShare,
+        savingsShare,
+        dailyShare,
+        dailyCappedDiff,
+        billsCappedDiff
+      };
+    }
+
+    function updateLivePreview() {
+      const gross = parseFloat(document.getElementById('grossIncome').value) || 0;
+      const fuel = parseFloat(document.getElementById('fuelCost').value) || 0;
+      const extra = parseFloat(document.getElementById('workExpense').value) || 0;
+      const hours = parseFloat(document.getElementById('hoursWorked').value) || 0;
+      const km = parseFloat(document.getElementById('kmDriven').value) || 0;
+      const shiftDate = document.getElementById('shiftDate').value || getTodayISO();
+      const editId = document.getElementById('editingShiftId').value;
+
+      const split = computeShiftSplit(gross, fuel, extra, { date: shiftDate, excludeId: editId });
+      const s = state.settings;
+      const dailyGoal = (Number(s.monthlyNetTarget) || 1500) / Math.max(1, Number(s.activeDaysPerMonth) || 25);
+
+      const goalHint = document.getElementById('entryDailyGoalHint');
+      if (goalHint) {
+        goalHint.textContent = `هدف الصافي اليومي: ${dailyGoal.toFixed(3)} د • التفصيل يظهر فورا تحت`;
+      }
+
+      document.getElementById('prevNetTotal').textContent = formatTND(split.net);
+      document.getElementById('prevPatenteShare').textContent = formatTND(split.patenteShare);
+      document.getElementById('prevMotorShare').textContent = formatTND(split.motorShare);
+      document.getElementById('prevBillsShare').textContent = formatTND(split.billsShare);
+      document.getElementById('prevDailyShare').textContent = formatTND(split.dailyShare);
+      document.getElementById('prevSavingsShare').textContent = formatTND(split.savingsShare);
+      document.getElementById('prevHourlyRate').textContent = hours > 0 ? `${(split.net / hours).toFixed(2)} د/س` : '-- د/س';
+      document.getElementById('prevPerKmRate').textContent = km > 0 ? `${(split.net / km).toFixed(2)} د/كم` : '-- د/كم';
+
+      const verdictEl = document.getElementById('prevPaceVerdict');
+      if (gross <= 0) {
+        verdictEl.textContent = 'حط مدخول باش نشوفو';
+        verdictEl.style.color = 'var(--muted)';
+      } else if (split.net >= dailyGoal) {
+        verdictEl.textContent = 'فوق الهدف';
+        verdictEl.style.color = 'var(--green)';
+      } else {
+        verdictEl.textContent = `ناقص ${(dailyGoal - split.net).toFixed(1)} د`;
+        verdictEl.style.color = 'var(--yellow)';
+      }
+
+      document.getElementById('fuelAlertBanner').classList.toggle('hidden', !(gross > 0 && (fuel / gross) > 0.25));
+
+      const capNotes = [];
+      if (split.dailyCappedDiff > 0) capNotes.push(`الدار وصلت للسقف وتحوّل ${formatTND(split.dailyCappedDiff)} لتحت راسك`);
+      if (split.billsCappedDiff > 0) capNotes.push(`الفواتير وصلت للسقف وتحوّل ${formatTND(split.billsCappedDiff)} لتحت راسك`);
+      const capBanner = document.getElementById('capOverflowBanner');
+      if (capNotes.length) {
+        capBanner.classList.remove('hidden');
+        capBanner.textContent = 'تقاييف نشطة: ' + capNotes.join(' • ');
+      } else {
+        capBanner.classList.add('hidden');
+      }
+
+      if (s.splitMode === 'percentage') {
+        const rem = Math.max(0, 100 - s.motorPct - s.billsPct - s.savingsPct);
+        document.getElementById('prevMotorLabel').textContent = `${s.motorPct}%`;
+        document.getElementById('prevBillsLabel').textContent = `${s.billsPct}%`;
+        document.getElementById('prevSavingsLabel').textContent = `${s.savingsPct}%`;
+        document.getElementById('prevDailyLabel').textContent = `${rem}%`;
+        document.getElementById('ruleSummaryPill').textContent = `نسب: ${s.motorPct}% / ${s.billsPct}% / ${s.savingsPct}%`;
+      } else {
+        document.getElementById('prevMotorLabel').textContent = `ثابت ${s.motorFixed} د`;
+        document.getElementById('prevBillsLabel').textContent = `ثابت ${s.billsFixed} د`;
+        document.getElementById('prevSavingsLabel').textContent = `ثابت ${s.savingsFixed} د`;
+        document.getElementById('prevDailyLabel').textContent = 'الباقي للدار';
+        document.getElementById('ruleSummaryPill').textContent = 'ثابت يومي';
+      }
+    }
+
+    function getFilteredRecords() {
+      if (selectedMonth === 'ALL') return { shifts: state.shifts, withdrawals: state.withdrawals };
+      return {
+        shifts: state.shifts.filter(s => s.date && s.date.startsWith(selectedMonth)),
+        withdrawals: state.withdrawals.filter(w => w.date && w.date.startsWith(selectedMonth))
+      };
+    }
+
+    function updateMonthDropdown() {
+      const sel = document.getElementById('monthFilter');
+      const months = new Set([getTodayISO().slice(0, 7)]);
+      state.shifts.forEach(s => { if (s.date) months.add(s.date.slice(0, 7)); });
+      const sorted = Array.from(months).sort().reverse();
+      const prev = sel.value || 'ALL';
+      const names = ['جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان', 'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+      sel.innerHTML = `<option value="ALL">كل الأشهر (${state.shifts.length})</option>`;
+      sorted.forEach(ym => {
+        const [y, m] = ym.split('-');
+        const opt = document.createElement('option');
+        opt.value = ym;
+        opt.textContent = `${names[parseInt(m, 10) - 1] || m} ${y}`;
+        sel.appendChild(opt);
+      });
+      sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : 'ALL';
+      selectedMonth = sel.value;
+    }
+
+    function renderHero() {
+      const { shifts } = getFilteredRecords();
+      const s = state.settings;
+      const netAchieved = shifts.reduce((a, b) => a + (Number(b.net) || 0), 0);
+      const daysWorked = shifts.length;
+      const target = Math.max(1, Number(s.monthlyNetTarget) || 1500);
+      const planned = Math.max(1, Number(s.activeDaysPerMonth) || 25);
+      const remDays = Math.max(0, planned - daysWorked);
+      const pct = Math.min(100, Math.round((netAchieved / target) * 100));
+      const remTarget = Math.max(0, target - netAchieved);
+      const neededPerRemDay = remDays > 0 ? remTarget / remDays : 0;
+
+      document.getElementById('heroNetAchieved').textContent = netAchieved.toFixed(3);
+      document.getElementById('heroNetTarget').textContent = `${target.toFixed(3)} د.ت`;
+      document.getElementById('heroProgressLabel').textContent = `قداش وصلت: ${pct}% • باقي ${remTarget.toFixed(1)} د`;
+      document.getElementById('heroRemainingDaysLabel').textContent = remDays > 0
+        ? `معدّل باقي الأيام: ${neededPerRemDay.toFixed(1)} د/نهار • ${remDays} أيام`
+        : 'كملت أيام الشهر المبرمجة';
+      document.getElementById('heroProgressBar').style.width = `${pct}%`;
+
+      const dailyGoal = target / planned;
+      const todayNet = state.shifts.filter(sh => sh.date === getTodayISO()).reduce((a, b) => a + (Number(b.net) || 0), 0);
+      const winBanner = document.getElementById('todayWinBanner');
+      if (todayNet >= dailyGoal && dailyGoal > 0) {
+        const extraOver = todayNet - dailyGoal;
+        winBanner.classList.remove('hidden');
+        winBanner.textContent = extraOver > 0
+          ? `هدف الصافي اليومي (${dailyGoal.toFixed(1)} د) مكتمل بفائض +${extraOver.toFixed(2)} د.`
+          : `هدف الصافي اليومي (${dailyGoal.toFixed(1)} د) مكتمل.`;
+      } else {
+        winBanner.classList.add('hidden');
+      }
+    }
+
+    function renderCash() {
+      const cash = Math.max(0, Number(state.wallet.cashInHand) || 0);
+      const debt = Math.max(0, Number(state.wallet.glovoDebt) || 0);
+      const personal = cash - debt;
+
+      document.getElementById('cashInHandDisplay').textContent = formatTND(cash);
+      document.getElementById('glovoDebtDisplay').textContent = formatTND(debt);
+      const pEl = document.getElementById('truePersonalCashDisplay');
+      pEl.textContent = formatTND(personal);
+      pEl.style.color = personal >= 0 ? 'var(--green)' : 'var(--rose)';
+
+      const warn = document.getElementById('cashWarningBanner');
+      if (debt > 0) {
+        warn.classList.remove('hidden');
+        warn.textContent = `من الكاش اللي في جيبك (${formatTND(cash)})، فما ${formatTND(debt)} مستحقات Glovo ما تتّمسّش.`;
+      } else {
+        warn.classList.add('hidden');
+      }
+    }
+
+    function updateDaysNeededCalc() {
+      const amt = parseFloat(document.getElementById('calcTargetAmountInput').value) || 0;
+      const out = document.getElementById('calcDaysNeededResult');
+      if (amt <= 0) {
+        out.textContent = 'حط مبلغ باش يطلعلك قداش من نهار يلزمك تخدم';
+        return;
+      }
+      const { shifts } = getFilteredRecords();
+      const totNet = shifts.reduce((s, x) => s + (Number(x.net) || 0), 0);
+      const fallback = (Number(state.settings.monthlyNetTarget) || 1500) / Math.max(1, Number(state.settings.activeDaysPerMonth) || 25);
+      const avg = shifts.length > 0 ? totNet / shifts.length : fallback;
+      if (avg <= 0) {
+        out.textContent = 'قيد نهار ولا اضبط هدفك باش يتحسب المعدّل';
+        return;
+      }
+      const days = Math.ceil(amt / avg);
+      out.textContent = `يلزمك تقريباً ${days} ${days === 1 ? 'نهار' : 'أيام'} خدمة (بمعدّل ${avg.toFixed(1)} د/نهار)`;
+    }
+
+    function getMaintenanceAndPaperAlerts() {
+      const km = Number(state.odometer.kmSinceOilChange) || 0;
+      const oilLim = Math.max(100, Number(state.settings.oilIntervalKm) || 1500);
+      const remOilKm = oilLim - km;
+
+      const alerts = [];
+      let hasCritical = false;
+
+      if (remOilKm <= 0) {
+        hasCritical = true;
+        alerts.push(`تجاوزت مسافة تبديل الزيت بـ ${Math.abs(remOilKm)} كم (${km}/${oilLim} كم)`);
+      } else if (remOilKm <= 200) {
+        alerts.push(`قرب موعد تبديل الزيت: باقي ${remOilKm} كم (${km}/${oilLim} كم)`);
+      }
+
+      const today = new Date(getTodayISO() + 'T12:00:00');
+      const checkPaper = (dateStr, name) => {
+        if (!dateStr) return;
+        const dt = new Date(dateStr + 'T12:00:00');
+        if (isNaN(dt.getTime())) return;
+        const diffDays = Math.ceil((dt - today) / 86400000);
+        if (diffDays <= 15) {
+          if (diffDays < 0) hasCritical = true;
+          alerts.push(diffDays < 0 ? `${name} منتهي الصلاحية (${dateStr})` : `${name} ينتهي بعد ${diffDays} يوم (${dateStr})`);
+        }
+      };
+      checkPaper(state.settings.assuranceExpiry, 'التأمين');
+      checkPaper(state.settings.visiteExpiry, 'الفحص الفني');
+
+      return { alerts, hasCritical };
+    }
+
+    function renderMaintenanceAndPapers() {
+      const km = Number(state.odometer.kmSinceOilChange) || 0;
+      const oilLim = Math.max(100, Number(state.settings.oilIntervalKm) || 1500);
+      const padsLim = 4000, chainLim = 8000, tiresLim = 12000;
+
+      const oilPct = Math.min(100, Math.round((km / oilLim) * 100));
+      document.getElementById('oilKmText').textContent = `${km} / ${oilLim} كم`;
+      document.getElementById('oilProgressBar').style.width = `${oilPct}%`;
+      document.getElementById('oilAlertStatus').textContent = oilPct >= 90 ? 'وقت تبديل الزيت قريب' : 'الزيت ضمن المجال';
+
+      const padsPct = Math.min(100, Math.round((km / padsLim) * 100));
+      document.getElementById('padsKmText').textContent = `${km} / ${padsLim} كم`;
+      document.getElementById('padsProgressBar').style.width = `${padsPct}%`;
+      document.getElementById('padsAlertStatus').textContent = padsPct >= 85 ? 'تفقد البلاكات' : 'البلاكات ضمن المجال';
+
+      const chainPct = Math.min(100, Math.round((km / chainLim) * 100));
+      document.getElementById('chainKmText').textContent = `${km} / ${chainLim} كم`;
+      document.getElementById('chainProgressBar').style.width = `${chainPct}%`;
+      document.getElementById('chainAlertStatus').textContent = chainPct >= 85 ? 'شد الشان' : 'الشان ضمن المجال';
+
+      const tiresPct = Math.min(100, Math.round((km / tiresLim) * 100));
+      document.getElementById('tiresKmText').textContent = `${km} / ${tiresLim} كم`;
+      document.getElementById('tiresProgressBar').style.width = `${tiresPct}%`;
+      document.getElementById('tiresAlertStatus').textContent = tiresPct >= 85 ? 'تفقد العجالي' : 'العجالي ضمن المجال';
+
+      const { alerts, hasCritical } = getMaintenanceAndPaperAlerts();
+
+      const topBanner = document.getElementById('autoMaintenanceAlertBanner');
+      if (topBanner) {
+        topBanner.classList.toggle('hidden', !alerts.length);
+        if (alerts.length) {
+          topBanner.className = hasCritical ? 'alert-box' : 'warn-box';
+          topBanner.textContent = 'تنبيه تلقائي للموتور والأوراق: ' + alerts.join(' • ');
+        }
+      }
+
+      const pBanner = document.getElementById('papersAlertBanner');
+      pBanner.classList.toggle('hidden', !alerts.length);
+      if (alerts.length) {
+        pBanner.className = hasCritical ? 'alert-box' : 'warn-box';
+        pBanner.textContent = 'تنبيه الصيانة والأوراق: ' + alerts.join(' • ');
+      }
+    }
+
+    function renderBuckets() {
+      const { shifts, withdrawals } = getFilteredRecords();
+      const calc = (k, b) => {
+        const totalIn = shifts.reduce((s, x) => s + (Number(x[k]) || 0), 0);
+        const totalOut = withdrawals.filter(w => w.bucket === b).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        return { totalIn, totalOut, bal: totalIn - totalOut };
+      };
+
+      const m = calc('motorShare', 'motor');
+      const b = calc('billsShare', 'bills');
+      const d = calc('dailyShare', 'daily');
+      const sv = calc('savingsShare', 'savings');
+
+      document.getElementById('bucketMotorBalance').textContent = formatTND(m.bal);
+      document.getElementById('bucketMotorIn').textContent = m.totalIn.toFixed(3);
+      document.getElementById('bucketMotorOut').textContent = m.totalOut.toFixed(3);
+
+      document.getElementById('bucketBillsBalance').textContent = formatTND(b.bal);
+      document.getElementById('bucketBillsIn').textContent = b.totalIn.toFixed(3);
+      document.getElementById('bucketBillsOut').textContent = b.totalOut.toFixed(3);
+      document.getElementById('bucketBillsCapHint').textContent = state.settings.billsCapMonthly > 0
+        ? `سقف الفواتير: ${Number(state.settings.billsCapMonthly).toFixed(3)} د/شهر`
+        : 'الكراء، الستيغ، الصوناد، والإنترنت';
+
+      document.getElementById('bucketDailyBalance').textContent = formatTND(d.bal);
+      document.getElementById('bucketDailyIn').textContent = d.totalIn.toFixed(3);
+      document.getElementById('bucketDailyOut').textContent = d.totalOut.toFixed(3);
+      document.getElementById('bucketDailyCapHint').textContent = state.settings.dailyCapMonthly > 0
+        ? `سقف الدار: ${Number(state.settings.dailyCapMonthly).toFixed(3)} د/شهر`
+        : 'القفة اليومية ومصروف العائلة';
+
+      document.getElementById('bucketSavingsBalance').textContent = formatTND(sv.bal);
+      document.getElementById('bucketSavingsIn').textContent = sv.totalIn.toFixed(3);
+      document.getElementById('bucketSavingsOut').textContent = sv.totalOut.toFixed(3);
+
+      const goal = Math.max(1, Number(state.settings.savingsGoal) || 450);
+      const sPct = Math.min(100, Math.round((Math.max(0, sv.bal) / goal) * 100));
+      document.getElementById('savingsGoalRatioText').textContent = `${Math.max(0, sv.bal).toFixed(1)} / ${goal} د (${sPct}%)`;
+      document.getElementById('savingsGoalBar').style.width = `${sPct}%`;
+
+      renderMaintenanceAndPapers();
+      updateDaysNeededCalc();
+
+      const cont = document.getElementById('withdrawalsListContainer');
+      document.getElementById('withdrawalsCountBadge').textContent = `${withdrawals.length} عملية`;
+      if (!withdrawals.length) {
+        cont.innerHTML = `<div class="card-sub" style="text-align:center;">ما سجّلت حتى سحب من الصناديق حالياً.</div>`;
+        return;
+      }
+      const labels = { motor: '🔧 الموتور', bills: '🧾 الفواتير', daily: '🏠 الدار', savings: '💰 تحت راسك' };
+      cont.innerHTML = [...withdrawals].sort((a, b) => b.date.localeCompare(a.date)).map(w => `
+        <div class="box row-between">
+          <div>
+            <strong>${labels[w.bucket] || 'مصروف'} — ${escapeHTML(w.reason)}</strong>
+            <span class="label-muted">${w.date}</span>
+          </div>
+          <div class="quick-row">
+            <strong class="num" style="color:var(--rose);">-${formatTND(w.amount)}</strong>
+            <button type="button" class="btn btn-sm" onclick="deleteWithdrawal('${w.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAnalytics() {
+      const { shifts } = getFilteredRecords();
+      const gross = shifts.reduce((s, x) => s + (Number(x.gross) || 0), 0);
+      const exp = shifts.reduce((s, x) => s + (Number(x.fuel) || 0) + (Number(x.extra) || 0), 0);
+      const patTot = shifts.reduce((s, x) => s + (Number(x.patenteShare) || 0), 0);
+      const net = shifts.reduce((s, x) => s + (Number(x.net) || 0), 0);
+      const hrs = shifts.reduce((s, x) => s + (Number(x.hours) || 0), 0);
+      const kmTot = shifts.reduce((s, x) => s + (Number(x.km) || 0), 0);
+
+      const dailyGoal = (Number(state.settings.monthlyNetTarget) || 1500) / Math.max(1, Number(state.settings.activeDaysPerMonth) || 25);
+      const todayNet = state.shifts.filter(s => s.date === getTodayISO()).reduce((a, b) => a + (Number(b.net) || 0), 0);
+      const chPct = Math.min(100, Math.round((todayNet / Math.max(1, dailyGoal)) * 100));
+      document.getElementById('dailyChallengeText').textContent = `${todayNet.toFixed(3)} / ${dailyGoal.toFixed(3)} د`;
+      document.getElementById('dailyChallengeBar').style.width = `${chPct}%`;
+      const remToday = Math.max(0, dailyGoal - todayNet);
+      document.getElementById('dailyChallengeHint').textContent = remToday === 0
+        ? 'هدف الصافي اليومي مكتمل.'
+        : `باقي ${remToday.toFixed(2)} د باش تكمل هدف اليوم.`;
+
+      updateEnoughAmountCalc();
+
+      document.getElementById('anaTotalGross').textContent = formatTND(gross);
+      document.getElementById('anaTotalDays').textContent = `${shifts.length} أيام خدمة`;
+      document.getElementById('anaTotalExpenses').textContent = formatTND(exp);
+      document.getElementById('anaFuelRatio').textContent = `${gross > 0 ? Math.round((exp / gross) * 100) : 0}% من الخام`;
+      document.getElementById('anaTotalHours').textContent = `${hrs} ساعة`;
+      document.getElementById('anaAvgHourly').textContent = `${(hrs > 0 ? net / hrs : 0).toFixed(2)} د/ساعة صافي`;
+
+      let best = null;
+      shifts.forEach(sh => { if (!best || Number(sh.net) > Number(best.net)) best = sh; });
+      document.getElementById('anaBestDayNet').textContent = best ? formatTND(best.net) : '0.000 د';
+      document.getElementById('anaPerKmSummary').textContent = kmTot > 0 ? `${(net / kmTot).toFixed(2)} د/كم صافي (${kmTot} كم)` : '0.00 د/كم صافي';
+
+      const wdNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const wdBuckets = Array.from({ length: 7 }, () => ({ sum: 0, cnt: 0 }));
+      shifts.forEach(sh => {
+        if (!sh.date) return;
+        const dt = new Date(sh.date + 'T12:00:00');
+        if (!isNaN(dt.getTime())) {
+          const i = dt.getDay();
+          wdBuckets[i].sum += Number(sh.net) || 0;
+          wdBuckets[i].cnt += 1;
+        }
+      });
+      let bestIdx = -1, bestAvg = -1;
+      wdBuckets.forEach((b, i) => {
+        if (b.cnt > 0 && (b.sum / b.cnt) > bestAvg) { bestAvg = b.sum / b.cnt; bestIdx = i; }
+      });
+      document.getElementById('anaBestWeekday').textContent = bestIdx >= 0
+        ? `${wdNames[bestIdx]} (${bestAvg.toFixed(1)} د)`
+        : 'مازال ما فماش معطيات';
+
+      const lastWeekDt = new Date(new Date(getTodayISO() + 'T12:00:00').getTime() - 7 * 86400000).toISOString().split('T')[0];
+      const lastWeekNet = state.shifts.filter(s => s.date === lastWeekDt).reduce((a, b) => a + (Number(b.net) || 0), 0);
+      const sameDayEl = document.getElementById('anaLastWeekSameDay');
+      if (lastWeekNet > 0 || todayNet > 0) {
+        const diffSame = todayNet - lastWeekNet;
+        sameDayEl.textContent = `${diffSame >= 0 ? '+' : ''}${diffSame.toFixed(1)} د (${todayNet.toFixed(1)} مقابل ${lastWeekNet.toFixed(1)})`;
+      } else {
+        sameDayEl.textContent = 'مازال ما فماش معطيات';
+      }
+
+      const sortedAsc = [...shifts].sort((a, b) => a.date.localeCompare(b.date));
+      const last7 = sortedAsc.slice(-7);
+      const prev7 = sortedAsc.slice(-14, -7);
+      const compEl = document.getElementById('anaWeekComparison');
+      if (last7.length && prev7.length) {
+        const sumLast7 = last7.reduce((s, x) => s + (Number(x.net) || 0), 0);
+        const sumPrev7 = prev7.reduce((s, x) => s + (Number(x.net) || 0), 0);
+        const diff = sumLast7 - sumPrev7;
+        compEl.textContent = `${diff >= 0 ? 'زايد بـ +' : 'ناقص بـ '}${diff.toFixed(2)} د (${sumLast7.toFixed(1)} مقابل ${sumPrev7.toFixed(1)})`;
+        compEl.style.color = diff >= 0 ? 'var(--green)' : 'var(--rose)';
+      } else {
+        compEl.textContent = 'يلزمك أكثر من 7 أيام للمقارنة';
+        compEl.style.color = 'var(--muted)';
+      }
+
+      document.getElementById('legExpenses').textContent = formatTND(exp);
+      document.getElementById('legPatente').textContent = formatTND(patTot);
+      document.getElementById('legMotor').textContent = formatTND(shifts.reduce((s, x) => s + (Number(x.motorShare) || 0), 0));
+      document.getElementById('legBills').textContent = formatTND(shifts.reduce((s, x) => s + (Number(x.billsShare) || 0), 0));
+      document.getElementById('legDaily').textContent = formatTND(shifts.reduce((s, x) => s + (Number(x.dailyShare) || 0), 0));
+      document.getElementById('legSavings').textContent = formatTND(shifts.reduce((s, x) => s + (Number(x.savingsShare) || 0), 0));
+
+      const avg7 = last7.length ? last7.reduce((a, b) => a + (Number(b.net) || 0), 0) / last7.length : 0;
+      document.getElementById('weeklyPaceSummary').textContent = `معدّل آخر ${last7.length} أيام: ${avg7.toFixed(2)} د / نهار`;
+      document.getElementById('last7List').innerHTML = last7.length
+        ? last7.map(r => `<div class="box row-between"><span class="num">${r.date}</span><strong class="num" style="color:var(--green);">${formatTND(r.net)}</strong></div>`).join('')
+        : `<div class="card-sub">قيد أيام خدمة باش يطلع النسق.</div>`;
+    }
+
+    function renderHistory() {
+      const { shifts } = getFilteredRecords();
+      const q = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
+      const dFilter = document.getElementById('historyDateFilter')?.value || '';
+
+      const filtered = shifts.filter(sh => {
+        const matchNote = !q || (sh.note && sh.note.toLowerCase().includes(q)) || (sh.date && sh.date.includes(q));
+        const matchDate = !dFilter || sh.date === dFilter;
+        return matchNote && matchDate;
+      });
+
+      const cont = document.getElementById('historyListContainer');
+      const empty = document.getElementById('emptyHistoryBox');
+      if (!filtered.length) {
+        cont.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      cont.innerHTML = [...filtered].sort((a, b) => b.date.localeCompare(a.date)).map(sh => {
+        const exp = (Number(sh.fuel) || 0) + (Number(sh.extra) || 0);
+        return `
+          <div class="box list-stack" style="gap:7px;">
+            <div class="row-between">
+              <strong class="num">${sh.date} ${sh.km > 0 ? `• 🛣️ ${sh.km} كم` : ''} ${sh.hours > 0 ? `• ⏱️ ${sh.hours}h` : ''}</strong>
+              <div class="quick-row">
+                <button type="button" class="btn btn-sm" onclick="editShift('${sh.id}')">✏️ تعديل</button>
+                <button type="button" class="btn btn-rose btn-sm" onclick="deleteShift('${sh.id}')">🗑️</button>
+              </div>
+            </div>
+            ${sh.note ? `<div class="card-sub">📝 ${escapeHTML(sh.note)}</div>` : ''}
+            <div class="split-4" style="font-size:12px;">
+              <div class="box"><span class="label-muted">الخام</span><strong class="num">${formatTND(sh.gross)}</strong></div>
+              <div class="box"><span class="label-muted">المصاريف</span><strong class="num" style="color:var(--rose);">-${formatTND(exp)}</strong></div>
+              <div class="box"><span class="label-muted">باتيندا أوتو</span><strong class="num" style="color:var(--yellow);">-${formatTND(sh.patenteShare || 0)}</strong></div>
+              <div class="box"><span class="label-muted">الصافي</span><strong class="num" style="color:var(--green);">${formatTND(sh.net)}</strong></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['entry', 'buckets', 'analytics', 'history', 'settings'].forEach(t => {
+        document.getElementById(`dtab-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`mtab-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      renderBuckets();
+      renderAnalytics();
+      renderHistory();
+      if (tab === 'settings') populateSettings();
+    }
+
+    document.getElementById('shiftForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('editingShiftId').value;
+      const date = document.getElementById('shiftDate').value || getTodayISO();
+      const gross = parseFloat(document.getElementById('grossIncome').value) || 0;
+      const fuel = parseFloat(document.getElementById('fuelCost').value) || 0;
+      const extra = parseFloat(document.getElementById('workExpense').value) || 0;
+      const hours = parseFloat(document.getElementById('hoursWorked').value) || 0;
+      const km = parseFloat(document.getElementById('kmDriven').value) || 0;
+      const cashCollected = parseFloat(document.getElementById('shiftCashCollected').value) || 0;
+      const glovoDebtDelta = parseFloat(document.getElementById('shiftGlovoDebtDelta').value) || 0;
+      const note = document.getElementById('shiftNote').value.trim();
+
+      if (gross <= 0) { showToast('دخل المدخول الخام أولاً'); return; }
+
+      if (editId) {
+        const idx = state.shifts.findIndex(s => s.id === editId);
+        if (idx !== -1) {
+          const old = state.shifts[idx];
+          const oldPat = Number(old.patenteShare) || 0;
+          const baseSavedBeforeOld = Math.max(0, (Number(state.patente.saved) || 0) - oldPat);
+          const split = computeShiftSplit(gross, fuel, extra, {
+            patenteOverride: getPatenteMetrics(baseSavedBeforeOld).shiftNeed,
+            date,
+            excludeId: editId
+          });
+          const annual = Math.max(1, Number(state.patente.annualAmount) || 400);
+          state.patente.saved = +Math.min(annual, baseSavedBeforeOld + split.patenteShare).toFixed(3);
+          state.wallet.cashInHand = Math.max(0, (state.wallet.cashInHand - (old.cashCollected || 0)) + cashCollected - split.patenteShare + oldPat);
+          state.wallet.glovoDebt = Math.max(0, (state.wallet.glovoDebt - (old.glovoDebtDelta || 0)) + glovoDebtDelta);
+          state.odometer.kmSinceOilChange = Math.max(0, (state.odometer.kmSinceOilChange - (old.km || 0)) + km);
+          state.shifts[idx] = { ...old, date, gross, fuel, extra, ...split, hours, km, cashCollected, glovoDebtDelta, note };
+          showToast('تحدّث حساب النهار والتقاييف');
+        }
+      } else {
+        const split = computeShiftSplit(gross, fuel, extra, { date });
+        const annual = Math.max(1, Number(state.patente.annualAmount) || 400);
+        state.patente.saved = +Math.min(annual, (Number(state.patente.saved) || 0) + split.patenteShare).toFixed(3);
+        state.wallet.cashInHand = +Math.max(0, state.wallet.cashInHand + cashCollected - split.patenteShare).toFixed(3);
+        state.wallet.glovoDebt = +(state.wallet.glovoDebt + glovoDebtDelta).toFixed(3);
+        state.odometer.kmSinceOilChange = +(state.odometer.kmSinceOilChange + km).toFixed(1);
+        state.shifts.push({ id: 'sh_' + Date.now(), date, gross, fuel, extra, ...split, hours, km, cashCollected, glovoDebtDelta, note });
+        showToast(`تقيّد النهار وتخبّات ${formatTND(split.patenteShare)} للباتيندا بسقف`);
+      }
+
+      saveState();
+      resetShiftForm();
+      refreshAll();
+    });
+
+    function editShift(id) {
+      const sh = state.shifts.find(s => s.id === id);
+      if (!sh) return;
+      selectedExpenseMap = {};
+      renderExpenseButtons();
+      document.getElementById('editingShiftId').value = sh.id;
+      document.getElementById('shiftDate').value = sh.date;
+      document.getElementById('grossIncome').value = sh.gross;
+      document.getElementById('fuelCost').value = sh.fuel;
+      document.getElementById('workExpense').value = sh.extra || '';
+      document.getElementById('hoursWorked').value = sh.hours || '';
+      highlightHourChips();
+      document.getElementById('kmDriven').value = sh.km || '';
+      document.getElementById('shiftCashCollected').value = sh.cashCollected || '';
+      document.getElementById('shiftGlovoDebtDelta').value = sh.glovoDebtDelta || '';
+      document.getElementById('shiftNote').value = sh.note || '';
+      document.getElementById('formTitle').textContent = '✏️ تعديل نهار مسجّل';
+      document.getElementById('saveShiftBtnText').textContent = 'احفظ التعديلات';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      updateLivePreview();
+      switchTab('entry');
+    }
+
+    function deleteShift(id) {
+      const target = state.shifts.find(s => s.id === id);
+      if (target) {
+        const pat = Number(target.patenteShare) || 0;
+        state.patente.saved = +Math.max(0, (Number(state.patente.saved) || 0) - pat).toFixed(3);
+        state.wallet.cashInHand = Math.max(0, state.wallet.cashInHand - (target.cashCollected || 0) + pat);
+        state.wallet.glovoDebt = Math.max(0, state.wallet.glovoDebt - (target.glovoDebtDelta || 0));
+        state.odometer.kmSinceOilChange = Math.max(0, state.odometer.kmSinceOilChange - (target.km || 0));
+      }
+      state.shifts = state.shifts.filter(s => s.id !== id);
+      saveState();
+      refreshAll();
+      showToast('تفسخ النهار');
+    }
+
+    function resetShiftForm() {
+      selectedExpenseMap = {};
+      renderExpenseButtons();
+      document.getElementById('editingShiftId').value = '';
+      document.getElementById('shiftDate').value = getTodayISO();
+      ['grossIncome', 'fuelCost', 'workExpense', 'hoursWorked', 'kmDriven', 'shiftCashCollected', 'shiftGlovoDebtDelta', 'shiftNote']
+        .forEach(id => { document.getElementById(id).value = ''; });
+      highlightHourChips();
+      document.getElementById('formTitle').textContent = '➕ قيد نهارك ولا الشفت بسرعة';
+      document.getElementById('saveShiftBtnText').textContent = 'سجّل النهار وخبّي الباتيندا بسقف';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      updateLivePreview();
+    }
+
+    function openWithdrawModal(bucket) {
+      document.getElementById('withdrawBucketKey').value = bucket;
+      document.getElementById('withdrawReason').value = '';
+      document.getElementById('withdrawAmount').value = '';
+      document.getElementById('withdrawModal').classList.remove('hidden');
+    }
+
+    function closeWithdrawModal() {
+      document.getElementById('withdrawModal').classList.add('hidden');
+    }
+
+    document.getElementById('withdrawForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const bucket = document.getElementById('withdrawBucketKey').value;
+      const reason = document.getElementById('withdrawReason').value.trim();
+      const amount = parseFloat(document.getElementById('withdrawAmount').value) || 0;
+      if (!reason || amount <= 0) return;
+      state.withdrawals.push({ id: 'wd_' + Date.now(), date: getTodayISO(), bucket, reason, amount });
+      saveState();
+      closeWithdrawModal();
+      refreshAll();
+      showToast('تقيّد السحب');
+    });
+
+    function deleteWithdrawal(id) {
+      state.withdrawals = state.withdrawals.filter(w => w.id !== id);
+      saveState();
+      refreshAll();
+      showToast('تفسخت العملية');
+    }
+
+    function resetOilCounter() {
+      state.odometer.kmSinceOilChange = 0;
+      saveState();
+      renderBuckets();
+      showToast('تصفّر عدّاد الكيلومتراج');
+    }
+
+    function openGlovoSettleModal() {
+      document.getElementById('settlePayAmount').value = state.wallet.glovoDebt > 0 ? state.wallet.glovoDebt.toFixed(3) : '';
+      document.getElementById('manualCashInput').value = state.wallet.cashInHand.toFixed(3);
+      document.getElementById('manualDebtInput').value = state.wallet.glovoDebt.toFixed(3);
+      document.getElementById('glovoSettleModal').classList.remove('hidden');
+    }
+
+    function closeGlovoSettleModal() {
+      document.getElementById('glovoSettleModal').classList.add('hidden');
+    }
+
+    document.getElementById('settleActionType').addEventListener('change', e => {
+      const isPay = e.target.value === 'pay_glovo';
+      document.getElementById('payGlovoBox').classList.toggle('hidden', !isPay);
+      document.getElementById('syncManualBox').classList.toggle('hidden', isPay);
+    });
+
+    document.getElementById('glovoSettleForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (document.getElementById('settleActionType').value === 'pay_glovo') {
+        const paid = Math.max(0, parseFloat(document.getElementById('settlePayAmount').value) || 0);
+        state.wallet.glovoDebt = +Math.max(0, state.wallet.glovoDebt - paid).toFixed(3);
+        state.wallet.cashInHand = +Math.max(0, state.wallet.cashInHand - paid).toFixed(3);
+        showToast(`تقيّد خلاص ${formatTND(paid)} لـ Glovo`);
+      } else {
+        state.wallet.cashInHand = +Math.max(0, parseFloat(document.getElementById('manualCashInput').value) || 0).toFixed(3);
+        state.wallet.glovoDebt = +Math.max(0, parseFloat(document.getElementById('manualDebtInput').value) || 0).toFixed(3);
+        showToast('تعدّل رصيد الكاش ودين Glovo');
+      }
+      saveState();
+      closeGlovoSettleModal();
+      renderCash();
+    });
+
+    function populateSettings() {
+      const s = state.settings;
+      document.getElementById('setMonthlyNetTarget').value = s.monthlyNetTarget;
+      document.getElementById('setActiveDaysPerMonth').value = s.activeDaysPerMonth;
+      document.getElementById('setSavingsGoal').value = s.savingsGoal;
+      document.getElementById('setDailyCapMonthly').value = s.dailyCapMonthly || 0;
+      document.getElementById('setBillsCapMonthly').value = s.billsCapMonthly || 0;
+      document.getElementById('setPatenteMaxShiftCap').value = s.patenteMaxShiftCap || 0;
+      document.getElementById('setOilInterval').value = s.oilIntervalKm;
+      document.getElementById('setAssuranceExpiry').value = s.assuranceExpiry || '';
+      document.getElementById('setVisiteExpiry').value = s.visiteExpiry || '';
+      document.querySelectorAll('input[name="splitMode"]').forEach(r => { r.checked = (r.value === s.splitMode); });
+      toggleSplitModeInputs(s.splitMode);
+      document.getElementById('setMotorPct').value = s.motorPct;
+      document.getElementById('setBillsPct').value = s.billsPct;
+      document.getElementById('setSavingsPct').value = s.savingsPct;
+      updateDailyPctReadonly();
+      document.getElementById('setMotorFixed').value = s.motorFixed;
+      document.getElementById('setBillsFixed').value = s.billsFixed;
+      document.getElementById('setSavingsFixed').value = s.savingsFixed;
+    }
+
+    function toggleSplitModeInputs(mode) {
+      document.getElementById('pctInputsWrapper').classList.toggle('hidden', mode !== 'percentage');
+      document.getElementById('fixedInputsWrapper').classList.toggle('hidden', mode === 'percentage');
+    }
+
+    function updateDailyPctReadonly() {
+      const m = parseFloat(document.getElementById('setMotorPct').value) || 0;
+      const b = parseFloat(document.getElementById('setBillsPct').value) || 0;
+      const sv = parseFloat(document.getElementById('setSavingsPct').value) || 0;
+      const rem = 100 - (m + b + sv);
+      document.getElementById('setDailyPctReadonly').value = rem;
+      const ind = document.getElementById('pctTotalIndicator');
+      ind.textContent = rem < 0 ? `المجموع فات 100% (${100 - rem}%)` : `المجموع: 100% (الدار: ${rem}%)`;
+      ind.style.color = rem < 0 ? 'var(--rose)' : 'var(--green)';
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const splitMode = document.querySelector('input[name="splitMode"]:checked').value;
+      const motorPct = Math.max(0, parseFloat(document.getElementById('setMotorPct').value) || 0);
+      const billsPct = Math.max(0, parseFloat(document.getElementById('setBillsPct').value) || 0);
+      const savingsPct = Math.max(0, parseFloat(document.getElementById('setSavingsPct').value) || 0);
+      if (splitMode === 'percentage' && (motorPct + billsPct + savingsPct > 100)) {
+        showToast('مجموع النسب ما يلزمش يفوت 100%');
+        return;
+      }
+      state.settings = {
+        monthlyNetTarget: Math.max(50, parseFloat(document.getElementById('setMonthlyNetTarget').value) || 1500),
+        activeDaysPerMonth: Math.max(1, Math.min(31, parseInt(document.getElementById('setActiveDaysPerMonth').value, 10) || 25)),
+        savingsGoal: Math.max(10, parseFloat(document.getElementById('setSavingsGoal').value) || 450),
+        dailyCapMonthly: Math.max(0, parseFloat(document.getElementById('setDailyCapMonthly').value) || 0),
+        billsCapMonthly: Math.max(0, parseFloat(document.getElementById('setBillsCapMonthly').value) || 0),
+        patenteMaxShiftCap: Math.max(0, parseFloat(document.getElementById('setPatenteMaxShiftCap').value) || 0),
+        splitMode, motorPct, billsPct, savingsPct,
+        motorFixed: Math.max(0, parseFloat(document.getElementById('setMotorFixed').value) || 0),
+        billsFixed: Math.max(0, parseFloat(document.getElementById('setBillsFixed').value) || 0),
+        savingsFixed: Math.max(0, parseFloat(document.getElementById('setSavingsFixed').value) || 0),
+        oilIntervalKm: Math.max(300, parseInt(document.getElementById('setOilInterval').value, 10) || 1500),
+        assuranceExpiry: document.getElementById('setAssuranceExpiry').value || '',
+        visiteExpiry: document.getElementById('setVisiteExpiry').value || ''
+      };
+      saveState();
+      refreshAll();
+      showToast('تخبّات الإعدادات والتقاييف');
+    });
+
+    function copyText(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+      showToast(msg);
+    }
+
+    function closeDayAndCopy() {
+      const targetDate = document.getElementById('shiftDate').value || getTodayISO();
+      const dayShifts = state.shifts.filter(s => s.date === targetDate);
+      const gross = dayShifts.reduce((s, x) => s + (Number(x.gross) || 0), 0);
+      const exp = dayShifts.reduce((s, x) => s + (Number(x.fuel) || 0) + (Number(x.extra) || 0), 0);
+      const pat = dayShifts.reduce((s, x) => s + (Number(x.patenteShare) || 0), 0);
+      const net = dayShifts.reduce((s, x) => s + (Number(x.net) || 0), 0);
+      const lines = [
+        `🔒 *إغلاق نهار ${targetDate} — Glovo Smart Tawra*`,
+        `💵 الخام: ${formatTND(gross)} | ⛽ مصاريف: ${formatTND(exp)} | 🏛️ باتيندا: ${formatTND(pat)}`,
+        `✨ الصافي: ${formatTND(net)}`,
+        `🔧 الموتور: ${formatTND(dayShifts.reduce((s, x) => s + (Number(x.motorShare) || 0), 0))} | 🧾 الفواتير: ${formatTND(dayShifts.reduce((s, x) => s + (Number(x.billsShare) || 0), 0))}`,
+        `🏠 الدار: ${formatTND(dayShifts.reduce((s, x) => s + (Number(x.dailyShare) || 0), 0))} | 💰 تحت راسك: ${formatTND(dayShifts.reduce((s, x) => s + (Number(x.savingsShare) || 0), 0))}`
+      ];
+      copyText(lines.join('\n'), `تسكّر نهار ${targetDate} وتنسخ الملخّص`);
+    }
+
+    function shareWeeklyReport() {
+      const last7 = [...state.shifts].sort((a, b) => a.date.localeCompare(b.date)).slice(-7);
+      const text = [
+        `📆 *ملخّص الأسبوع (آخر ${last7.length} أيام) — Glovo Smart Tawra*`,
+        `💵 الخام: ${formatTND(last7.reduce((s, x) => s + (Number(x.gross) || 0), 0))}`,
+        `🏛️ باتيندا أوتو: ${formatTND(last7.reduce((s, x) => s + (Number(x.patenteShare) || 0), 0))}`,
+        `✨ الصافي: ${formatTND(last7.reduce((s, x) => s + (Number(x.net) || 0), 0))}`
+      ].join('\n');
+      copyText(text, 'تنسخ ملخّص الأسبوع');
+    }
+
+    function shareSummaryReport() {
+      const { shifts } = getFilteredRecords();
+      const text = [
+        `🛵 *ملخّص Glovo Smart Tawra* (${selectedMonth === 'ALL' ? 'الكل' : selectedMonth})`,
+        `📅 الأيام: ${shifts.length}`,
+        `💵 الخام: ${formatTND(shifts.reduce((s, x) => s + (Number(x.gross) || 0), 0))}`,
+        `🏛️ الملموم للباتيندا: ${formatTND(state.patente.saved)}`,
+        `✨ الصافي: ${formatTND(shifts.reduce((s, x) => s + (Number(x.net) || 0), 0))}`,
+        `🤝 دين Glovo: ${formatTND(state.wallet.glovoDebt)}`
+      ].join('\n');
+      copyText(text, 'تنسخ الملخّص');
+    }
+
+    function exportCSV() {
+      const { shifts } = getFilteredRecords();
+      if (!shifts.length) { showToast('ما فماش أيام مسجلة'); return; }
+      const headers = ['التاريخ', 'الخام', 'البنزين', 'مصاريف أخرى', 'باتيندا أوتو', 'الصافي', 'الموتور', 'الفواتير', 'الدار', 'تحت راسك', 'الساعات', 'كم', 'ملاحظة'];
+      const rows = shifts.map(s => [s.date, s.gross, s.fuel, s.extra || 0, s.patenteShare || 0, s.net, s.motorShare, s.billsShare, s.dailyShare, s.savingsShare, s.hours || 0, s.km || 0, `"${(s.note || '').replace(/"/g, '""')}"`]);
+      const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `glovo_smart_tawra_${selectedMonth}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تهبط ملف CSV');
+    }
+
+    function exportJSON() {
+      const today = getTodayISO();
+      state.reminders = { ...(state.reminders || {}), lastBackupDate: today };
+      saveState();
+      renderDailyReminder();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `glovo_smart_tawra_${today}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تهبطت نسخة JSON');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (d && Array.isArray(d.shifts)) {
+            state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...d, settings: { ...DEFAULT_STATE.settings, ...(d.settings || {}) }, wallet: { ...DEFAULT_STATE.wallet, ...(d.wallet || {}) }, patente: { ...DEFAULT_STATE.patente, ...(d.patente || {}) }, odometer: { ...DEFAULT_STATE.odometer, ...(d.odometer || {}) }, reminders: { ...DEFAULT_STATE.reminders, ...(d.reminders || {}) } };
+            saveState();
+            applyTheme();
+            refreshAll();
+            showToast('ترجّعت نسخة الاحتياط');
+          } else showToast('ملف مش صحيح');
+        } catch (err) { showToast('غلطة في قراءة الملف'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmFullReset() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      document.getElementById('resetConfirmPanel').classList.add('hidden');
+      refreshAll();
+      showToast('تم مسح الكل');
+    }
+
+    function escapeHTML(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function refreshAll() {
+      updateMonthDropdown();
+      renderDailyReminder();
+      renderHero();
+      renderCash();
+      renderPatenteCard();
+      updateLivePreview();
+      renderBuckets();
+      renderAnalytics();
+      renderHistory();
+      updateWrapChecklistCount();
+      if (activeTab === 'settings') populateSettings();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      renderExpenseButtons();
+      highlightHourChips();
+      updateEnoughAmountCalc();
+      document.getElementById('shiftDate').value = getTodayISO();
+      ['grossIncome', 'fuelCost', 'workExpense', 'hoursWorked', 'kmDriven'].forEach(id => document.getElementById(id).addEventListener('input', updateLivePreview));
+      ['setMotorPct', 'setBillsPct', 'setSavingsPct'].forEach(id => document.getElementById(id).addEventListener('input', updateDailyPctReadonly));
+      document.querySelectorAll('input[name="splitMode"]').forEach(r => r.addEventListener('change', e => toggleSplitModeInputs(e.target.value)));
+      document.getElementById('monthFilter').addEventListener('change', e => { selectedMonth = e.target.value; refreshAll(); });
+      refreshAll();
+    });
+  </script>
+</body>
+</html>
